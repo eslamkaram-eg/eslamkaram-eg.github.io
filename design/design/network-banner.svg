@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="500" viewBox="0 0 1500 500">
+  <defs>
+    <linearGradient id="bnr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d2137"/><stop offset=".55" stop-color="#0f1420"/><stop offset="1" stop-color="#16060a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1500" height="500" fill="url(#bnr)"/>
+  <g fill="#e8ecf4" opacity=".7">
+    <circle cx="120" cy="80" r="2.5"/><circle cx="300" cy="160" r="2"/><circle cx="520" cy="70" r="2.5"/>
+    <circle cx="820" cy="110" r="2"/><circle cx="1080" cy="70" r="2.5"/><circle cx="1320" cy="150" r="2"/>
+    <circle cx="1420" cy="90" r="2.5"/><circle cx="660" cy="60" r="2"/>
+  </g>
+  <text x="750" y="215" text-anchor="middle" font-family="'Segoe UI', Tahoma, Arial" font-size="86" font-weight="bold" fill="#e8ecf4">شبكة قنوات الخبر اليقين</text>
+  <text x="750" y="300" text-anchor="middle" font-family="'Segoe UI', Tahoma, Arial" font-size="36" fill="#8fa2bd">أخبار موثقة · قصص · تعليم · تطبيقات</text>
+  <g font-family="'Segoe UI', Tahoma, Arial" font-size="30" fill="#9fb8cf" text-anchor="middle">
+    <rect x="180" y="360" width="240" height="64" rx="32" fill="#182136" stroke="#24304d"/>
+    <text x="300" y="402">الخبر اليقين</text>
+    <rect x="450" y="360" width="240" height="64" rx="32" fill="#182136" stroke="#24304d"/>
+    <text x="570" y="402">Hollow Hour</text>
+    <rect x="720" y="360" width="240" height="64" rx="32" fill="#182136" stroke="#24304d"/>
+    <text x="840" y="402">حكايات الضلمة</text>
+    <rect x="990" y="360" width="240" height="64" rx="32" fill="#182136" stroke="#24304d"/>
+    <text x="1110" y="402">تطبيقات اليقين</text>
+  </g>
+  <rect x="650" y="330" width="200" height="5" fill="#1e6fb8"/>
+</svg>
