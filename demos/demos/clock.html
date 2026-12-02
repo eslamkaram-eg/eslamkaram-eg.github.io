@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ساعة القاهرة | نموذج تفاعلي</title>
+<meta name="description" content="ساعة رقمية وعقربية بتوقيت القاهرة — نموذج ويب تفاعلي صغير.">
+<style>
+  body{margin:0;min-height:100vh;background:#0f1420;color:#e8ecf4;font-family:"Segoe UI",Tahoma,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+  h1{font-size:1.4rem;color:#ffd166}
+  canvas{background:#182136;border-radius:50%;border:1px solid #24304d}
+  #dig{font-size:2.6rem;font-variant-numeric:tabular-nums;letter-spacing:2px}
+  #date{color:#8fa2bd}
+  .note{color:#7c8aa5;font-size:.8rem}
+  a{color:#6ea8e1}
+</style>
+</head>
+<body>
+<h1>ساعة القاهرة</h1>
+<canvas id="c" width="260" height="260"></canvas>
+<div id="dig">--:--:--</div>
+<div id="date"></div>
+<p class="note">نموذج تجريبي · <a href="../portfolio.html">عودة إلى الأعمال</a></p>
+<script>
+const days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const months=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+function nowCairo(){const d=new Date();return new Date(d.toLocaleString("en-US",{timeZone:"Africa/Cairo"}));}
+const c=document.getElementById("c"),x=c.getContext("2d");
+function hand(a,len,w,col){x.strokeStyle=col;x.lineWidth=w;x.lineCap="round";x.beginPath();x.moveTo(130,130);x.lineTo(130+Math.sin(a)*len,130-Math.cos(a)*len);x.stroke();}
+function tick(){
+  const d=nowCairo(),h=d.getHours(),m=d.getMinutes(),s=d.getSeconds();
+  x.clearRect(0,0,260,260);
+  for(let i=0;i<12;i++){const a=i*Math.PI/6;x.fillStyle=i%3?"#3a4a6b":"#6ea8e1";x.beginPath();x.arc(130+Math.sin(a)*112,130-Math.cos(a)*112,i%3?3:5,0,7);x.fill();}
+  hand((h%12+m/60)*Math.PI/6,58,7,"#e8ecf4");
+  hand((m+s/60)*Math.PI/30,88,4,"#9fb8cf");
+  hand(s*Math.PI/30,100,2,"#ffd166");
+  x.fillStyle="#ffd166";x.beginPath();x.arc(130,130,6,0,7);x.fill();
+  document.getElementById("dig").textContent=[h,m,s].map(n=>String(n).padStart(2,"0")).join(":");
+  document.getElementById("date").textContent=days[d.getDay()]+"، "+d.getDate()+" "+months[d.getMonth()]+" "+d.getFullYear();
+}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
