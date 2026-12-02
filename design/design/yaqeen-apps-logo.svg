@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#10151f"/>
+  <g>
+    <rect x="106" y="106" width="130" height="130" rx="28" fill="#1e6fb8"/>
+    <rect x="276" y="106" width="130" height="130" rx="28" fill="#1e8f5a"/>
+    <rect x="106" y="276" width="130" height="130" rx="28" fill="#ffd166"/>
+    <rect x="276" y="276" width="130" height="130" rx="28" fill="#8b2f8f"/>
+  </g>
+  <text x="171" y="185" text-anchor="middle" font-family="'Segoe UI', Tahoma, Arial" font-size="56" font-weight="bold" fill="#fff">ج</text>
+  <text x="341" y="185" text-anchor="middle" font-family="'Segoe UI', Tahoma, Arial" font-size="56" font-weight="bold" fill="#fff">و</text>
+  <text x="171" y="355" text-anchor="middle" font-family="'Segoe UI', Tahoma, Arial" font-size="56" font-weight="bold" fill="#10151f">م</text>
+  <text x="341" y="355" text-anchor="middle" font-family="'Segoe UI', Tahoma, Arial" font-size="56" font-weight="bold" fill="#fff">ق</text>
+  <text x="256" y="472" text-anchor="middle" font-family="'Segoe UI', Tahoma, Arial" font-size="44" font-weight="bold" fill="#eceff1">تطبيقات اليقين</text>
+</svg>
