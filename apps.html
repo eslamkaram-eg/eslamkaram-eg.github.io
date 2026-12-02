@@ -19,6 +19,7 @@
   .tool button { margin-top:14px; background:#1e8f5a; color:#fff; border:none; padding:9px 22px; border-radius:8px; font-size:.95rem; cursor:pointer; }
   .tool button:hover { background:#24a868; }
   .result { margin-top:12px; font-size:1.05rem; font-weight:600; color:#123a2a; min-height:30px; }
+  .note { font-size:.82rem; color:#7a6a3a; background:#fdf6e3; border:1px solid #eadfae; border-radius:8px; padding:8px 12px; margin-bottom:6px; }
   footer { text-align:center; color:#6b7a8d; font-size:.85rem; padding:10px 16px 34px; }
   footer a { color:#1e6fb8; text-decoration:none; }
 </style>
@@ -53,9 +54,12 @@
   </div>
 
   <div class="tool">
-    <h2>حاسبة الزكاة (2.5%)</h2>
+    <h2>حاسبة الزكاة (تقديرية 2.5%)</h2>
+    <p class="note">هذه الحاسبة تقدير استرشادي فقط. الزكاة تجب فقط إذا بلغ المال النصاب (ما يعادل 85 جرامًا من الذهب) وحال عليه الحول (سنة قمرية كاملة). للحكم الشرعي المؤكد راجع دار الإفتاء أو عالمًا موثوقًا.</p>
     <label>المبلغ الذي حال عليه الحول (جنيه)</label>
     <input type="number" id="zakat" placeholder="مثال: 50000">
+    <label>قيمة النصاب الحالية بالجنيه (اختياري: 85 × سعر جرام الذهب عيار 24)</label>
+    <input type="number" id="nisab" placeholder="اتركه فارغًا لو غير متأكد">
     <button onclick="calcZakat()">احسب</button>
     <div class="result" id="zakatRes"></div>
   </div>
@@ -90,9 +94,11 @@ function calcLoan(){
 }
 function calcZakat(){
   var v=parseFloat(document.getElementById('zakat').value);
+  var n=parseFloat(document.getElementById('nisab').value);
   var r=document.getElementById('zakatRes');
   if(isNaN(v)){ r.textContent='اكتب المبلغ أولًا'; return; }
-  r.textContent='الزكاة المستحقة: '+fmt(v*0.025)+' جنيه';
+  if(!isNaN(n) && v<n){ r.textContent='المبلغ أقل من النصاب، فلا زكاة عليه (تقدير استرشادي).'; return; }
+  r.textContent='الزكاة التقديرية (2.5%): '+fmt(v*0.025)+' جنيه'+(isNaN(n)?' — بشرط بلوغ النصاب وحولان الحول':'');
 }
 function countWords(){
   var t=document.getElementById('words').value.trim();
