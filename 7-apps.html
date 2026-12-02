@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تطبيقات | أدوات حسابية مجانية</title>
+<meta name="description" content="أدوات حسابية مجانية تعمل في المتصفح: نسبة مئوية، أقساط، زكاة، عداد كلمات.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"Segoe UI", Tahoma, Arial, sans-serif; background:#f4f5f7; color:#1a1a2e; line-height:1.8; }
+  header { background:#123a2a; color:#fff; padding:28px 20px; text-align:center; }
+  header h1 { font-size:1.9rem; }
+  header p { color:#a9c9bb; margin-top:6px; font-size:.95rem; }
+  .wrap { max-width:860px; margin:26px auto; padding:0 16px; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; }
+  .tool { background:#fff; border-radius:12px; padding:22px; box-shadow:0 1px 4px rgba(0,0,0,.08); border-top:4px solid #1e8f5a; }
+  .tool h2 { font-size:1.1rem; color:#123a2a; margin-bottom:12px; }
+  .tool label { display:block; font-size:.85rem; color:#4a5a6b; margin:8px 0 2px; }
+  .tool input, .tool textarea { width:100%; padding:9px 12px; border:1px solid #c9d4dd; border-radius:8px; font-size:1rem; font-family:inherit; }
+  .tool button { margin-top:14px; background:#1e8f5a; color:#fff; border:none; padding:9px 22px; border-radius:8px; font-size:.95rem; cursor:pointer; }
+  .tool button:hover { background:#24a868; }
+  .result { margin-top:12px; font-size:1.05rem; font-weight:600; color:#123a2a; min-height:30px; }
+  footer { text-align:center; color:#6b7a8d; font-size:.85rem; padding:10px 16px 34px; }
+  footer a { color:#1e6fb8; text-decoration:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>تطبيقات</h1>
+  <p>أدوات حسابية مجانية تعمل بالكامل داخل متصفحك، بدون تسجيل وبدون إرسال أي بيانات.</p>
+</header>
+<div class="wrap">
+
+  <div class="tool">
+    <h2>حاسبة النسبة المئوية</h2>
+    <label>النسبة %</label>
+    <input type="number" id="pct" placeholder="مثال: 15">
+    <label>من العدد</label>
+    <input type="number" id="pctOf" placeholder="مثال: 200">
+    <button onclick="calcPct()">احسب</button>
+    <div class="result" id="pctRes"></div>
+  </div>
+
+  <div class="tool">
+    <h2>حاسبة القسط الشهري</h2>
+    <label>مبلغ القرض (جنيه)</label>
+    <input type="number" id="loan" placeholder="مثال: 100000">
+    <label>سعر الفائدة السنوي %</label>
+    <input type="number" id="rate" placeholder="مثال: 20">
+    <label>المدة بالشهور</label>
+    <input type="number" id="months" placeholder="مثال: 12">
+    <button onclick="calcLoan()">احسب</button>
+    <div class="result" id="loanRes"></div>
+  </div>
+
+  <div class="tool">
+    <h2>حاسبة الزكاة (2.5%)</h2>
+    <label>المبلغ الذي حال عليه الحول (جنيه)</label>
+    <input type="number" id="zakat" placeholder="مثال: 50000">
+    <button onclick="calcZakat()">احسب</button>
+    <div class="result" id="zakatRes"></div>
+  </div>
+
+  <div class="tool">
+    <h2>عداد الكلمات والحروف</h2>
+    <label>النص</label>
+    <textarea id="words" rows="4" placeholder="اكتب أو الصق النص هنا"></textarea>
+    <button onclick="countWords()">احسب</button>
+    <div class="result" id="wordsRes"></div>
+  </div>
+
+</div>
+<footer>
+  <p>أدوات مجانية تعمل محليًا في المتصفح © 2026 · <a href="/">الخبر اليقين</a> · <a href="hub.html">قنواتنا</a></p>
+</footer>
+<script>
+function fmt(n){ return n.toLocaleString('ar-EG', {maximumFractionDigits:2}); }
+function calcPct(){
+  var p=parseFloat(document.getElementById('pct').value), v=parseFloat(document.getElementById('pctOf').value);
+  var r=document.getElementById('pctRes');
+  if(isNaN(p)||isNaN(v)){ r.textContent='اكتب النسبة والعدد أولًا'; return; }
+  r.textContent = p+'% من '+fmt(v)+' = '+fmt(p*v/100);
+}
+function calcLoan(){
+  var L=parseFloat(document.getElementById('loan').value), annual=parseFloat(document.getElementById('rate').value), n=parseInt(document.getElementById('months').value);
+  var r=document.getElementById('loanRes');
+  if(isNaN(L)||isNaN(annual)||isNaN(n)||n<=0){ r.textContent='أكمل المبلغ والفائدة والمدة'; return; }
+  var i=annual/100/12, m;
+  if(i===0){ m=L/n; } else { m=L*i*Math.pow(1+i,n)/(Math.pow(1+i,n)-1); }
+  r.textContent='القسط الشهري: '+fmt(m)+' جنيه — إجمالي السداد: '+fmt(m*n)+' جنيه';
+}
+function calcZakat(){
+  var v=parseFloat(document.getElementById('zakat').value);
+  var r=document.getElementById('zakatRes');
+  if(isNaN(v)){ r.textContent='اكتب المبلغ أولًا'; return; }
+  r.textContent='الزكاة المستحقة: '+fmt(v*0.025)+' جنيه';
+}
+function countWords(){
+  var t=document.getElementById('words').value.trim();
+  var w=t? t.split(/\s+/).length : 0;
+  document.getElementById('wordsRes').textContent='الكلمات: '+w+' — الحروف (مع المسافات): '+document.getElementById('words').value.length;
+}
+</script>
+</body>
+</html>
