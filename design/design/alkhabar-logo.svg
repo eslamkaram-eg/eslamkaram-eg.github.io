@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0d2137"/>
+  <rect x="96" y="120" width="320" height="240" rx="16" fill="#eaf2fa"/>
+  <g stroke="#0d2137" stroke-width="14" stroke-linecap="round">
+    <line x1="130" y1="168" x2="382" y2="168"/>
+    <line x1="130" y1="212" x2="382" y2="212" opacity=".55"/>
+    <line x1="130" y1="256" x2="300" y2="256" opacity=".55"/>
+  </g>
+  <circle cx="360" cy="330" r="86" fill="#1e6fb8" stroke="#0d2137" stroke-width="10"/>
+  <path d="M318 330 l30 30 l56 -60" stroke="#fff" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="256" y="448" text-anchor="middle" font-family="'Segoe UI', Tahoma, Arial" font-size="56" font-weight="bold" fill="#eaf2fa">الخبر اليقين</text>
+</svg>
