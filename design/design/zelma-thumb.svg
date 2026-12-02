@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <radialGradient id="gloom" cx=".5" cy=".35" r=".9">
+      <stop offset="0" stop-color="#2a0d12"/><stop offset=".6" stop-color="#16060a"/><stop offset="1" stop-color="#070305"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#gloom)"/>
+  <g stroke="#3d141b" stroke-width="2" opacity=".7">
+    <path d="M0 600 Q 320 560 640 600 T 1280 600" fill="none"/>
+    <path d="M0 640 Q 320 605 640 640 T 1280 640" fill="none"/>
+  </g>
+  <circle cx="640" cy="260" r="150" fill="none" stroke="#8b2f2f" stroke-width="3" opacity=".55"/>
+  <circle cx="640" cy="260" r="110" fill="none" stroke="#8b2f2f" stroke-width="1.5" opacity=".35"/>
+  <text x="640" y="300" text-anchor="middle" font-family="'Segoe UI', Tahoma, Arial" font-size="110" font-weight="bold" fill="#e8d9d9">حكايات الضلمة</text>
+  <text x="640" y="420" text-anchor="middle" font-family="'Segoe UI', Tahoma, Arial" font-size="42" fill="#a67c80">قصص رعب مصرية · حلقات قصيرة</text>
+  <rect x="540" y="470" width="200" height="5" fill="#8b2f2f"/>
+</svg>
