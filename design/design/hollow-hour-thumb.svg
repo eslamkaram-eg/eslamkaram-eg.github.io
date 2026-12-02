@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#05070f"/><stop offset=".7" stop-color="#0d1530"/><stop offset="1" stop-color="#1a2340"/>
+    </linearGradient>
+    <radialGradient id="moon" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f5f0dc"/><stop offset=".8" stop-color="#d8d2b8"/><stop offset="1" stop-color="#b8b296"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <circle cx="1020" cy="150" r="90" fill="url(#moon)"/>
+  <circle cx="990" cy="130" r="14" fill="#c8c2a8" opacity=".6"/>
+  <circle cx="1045" cy="175" r="9" fill="#c8c2a8" opacity=".5"/>
+  <g fill="#e8ecf4" opacity=".85">
+    <circle cx="120" cy="90" r="2.5"/><circle cx="300" cy="150" r="2"/><circle cx="480" cy="70" r="2.5"/>
+    <circle cx="650" cy="120" r="2"/><circle cx="800" cy="60" r="2.5"/><circle cx="200" cy="220" r="2"/>
+    <circle cx="560" cy="200" r="2"/><circle cx="740" cy="230" r="2.5"/><circle cx="90" cy="320" r="2"/>
+  </g>
+  <rect y="520" width="1280" height="200" fill="#070a14"/>
+  <path d="M0 520 L1280 520" stroke="#2a3555" stroke-width="3"/>
+  <path d="M640 520 L600 720 M640 520 L680 720" stroke="#2a3555" stroke-width="0" fill="none"/>
+  <g stroke="#ffd166" stroke-width="8" stroke-dasharray="46 34">
+    <line x1="640" y1="530" x2="640" y2="720"/>
+  </g>
+  <text x="640" y="330" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="118" font-weight="bold" fill="#e8ecf4" letter-spacing="14">HOLLOW HOUR</text>
+  <text x="640" y="405" text-anchor="middle" font-family="Georgia, serif" font-size="40" fill="#8fa2bd" letter-spacing="6">ORIGINAL HORROR STORIES</text>
+  <rect x="490" y="445" width="300" height="6" fill="#8b2f2f"/>
+</svg>
