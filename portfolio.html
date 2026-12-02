@@ -34,6 +34,10 @@
   .card a.btn:hover { background:#2a83d4; }
   .card a.lnk { color:#6ea8e1; text-decoration:none; }
   .card a.lnk:hover { text-decoration:underline; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+  .sample { background:#182136; border:1px solid #24304d; border-radius:14px; overflow:hidden; }
+  .sample img { width:100%; display:block; background:#0b0f1a; }
+  .sample .cap { padding:10px 14px; font-size:.85rem; color:#9fb8cf; }
   .soon { color:#7c8aa5; font-size:.92rem; border:1px dashed #3a4a6b; border-radius:10px; padding:14px 18px; }
   .ai { color:#9fb8cf; font-size:.78rem; margin-top:8px; }
   ul.demos { list-style:none; }
@@ -104,8 +108,15 @@
 
   <section>
     <h2>التصميم والجرافيك</h2>
-    <p class="desc">صور مصغرة وأغلفة ومنشورات للقنوات والمنتجات.</p>
-    <div class="soon">قيد الإنتاج — تُضاف النماذج هنا فور الانتهاء منها.</div>
+    <p class="desc">شعارات وصور مصغرة وأغلفة من تصميمنا لقنواتنا ومنتجاتنا.</p>
+    <div class="grid">
+      <div class="sample"><img src="design/hollow-hour-thumb.svg" alt="صورة مصغرة لقناة Hollow Hour" loading="lazy"><div class="cap">صورة مصغرة — قناة Hollow Hour (يوتيوب، 1280×720)</div></div>
+      <div class="sample"><img src="design/zelma-thumb.svg" alt="صورة مصغرة لقناة حكايات الضلمة" loading="lazy"><div class="cap">صورة مصغرة — قناة حكايات الضلمة (يوتيوب، 1280×720)</div></div>
+      <div class="sample"><img src="design/english3-thumb.svg" alt="صورة مصغرة لقناة إنجليزي تالتة إعدادي" loading="lazy"><div class="cap">صورة مصغرة — قناة إنجليزي تالتة إعدادي (يوتيوب، 1280×720)</div></div>
+      <div class="sample"><img src="design/alkhabar-logo.svg" alt="شعار الخبر اليقين" loading="lazy"><div class="cap">شعار — الخبر اليقين</div></div>
+      <div class="sample"><img src="design/yaqeen-apps-logo.svg" alt="شعار تطبيقات اليقين" loading="lazy"><div class="cap">شعار — تطبيقات اليقين</div></div>
+      <div class="sample"><img src="design/network-banner.svg" alt="غلاف شبكة قنوات الخبر اليقين" loading="lazy"><div class="cap">غلاف — شبكة القنوات (بنر، 1500×500)</div></div>
+    </div>
   </section>
 
   <section>
@@ -134,6 +145,16 @@
       <li><a href="store.html">تطبيقات اليقين</a> — صفحة تحميل تطبيقات أندرويد مع سياسة خصوصية.</li>
       <li><a href="apps.html">أدوات حسابية</a> — أدوات تفاعلية تعمل داخل المتصفح.</li>
       <li><a href="products.html">منتجات رقمية</a> — صفحة عرض منتجات رقمية للتحميل.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>عروض ويب تفاعلية صغيرة</h2>
+    <p class="desc">ديموهات قصيرة تعمل بالكامل داخل المتصفح — جرّبها مباشرة.</p>
+    <ul class="demos">
+      <li><a href="demos/clock.html">ساعة القاهرة</a> — ساعة رقمية وعقربية بتوقيت القاهرة مع التاريخ بالعربية.</li>
+      <li><a href="demos/gradient.html">مولّد التدرجات</a> — صمّم تدرجًا لونيًا وانسخ كود CSS جاهزًا.</li>
+      <li><a href="demos/landing.html">صفحة هبوط «بُن المدينة»</a> — نموذج صفحة هبوط لعلامة قهوة افتراضية.</li>
     </ul>
   </section>
 
