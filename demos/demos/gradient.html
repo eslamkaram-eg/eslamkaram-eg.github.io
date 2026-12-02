@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مولّد التدرجات | نموذج تفاعلي</title>
+<meta name="description" content="مولّد تدرجات لونية CSS مع نسخ الكود — نموذج ويب تفاعلي صغير.">
+<style>
+  body{margin:0;min-height:100vh;font-family:"Segoe UI",Tahoma,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:background .3s;color:#fff}
+  .panel{background:rgba(10,14,24,.82);border-radius:14px;padding:22px 26px;display:flex;flex-direction:column;gap:14px;align-items:center;max-width:420px}
+  h1{font-size:1.25rem;color:#ffd166}
+  label{font-size:.9rem;color:#c9d4e8;display:flex;align-items:center;gap:10px}
+  input[type=color]{width:56px;height:36px;border:none;border-radius:8px;background:none;cursor:pointer}
+  input[type=range]{width:180px}
+  code{direction:ltr;display:block;background:#131b2d;padding:10px 14px;border-radius:8px;font-size:.82rem;color:#9fd0a8;word-break:break-all}
+  button{background:#1e6fb8;color:#fff;border:none;padding:9px 22px;border-radius:8px;font-size:.92rem;cursor:pointer;font-family:inherit}
+  button:hover{background:#2a83d4}
+  .note{color:#8fa2bd;font-size:.78rem}
+  a{color:#6ea8e1}
+</style>
+</head>
+<body>
+<div class="panel">
+  <h1>مولّد التدرجات اللونية</h1>
+  <label>اللون الأول <input type="color" id="c1" value="#1e6fb8"></label>
+  <label>اللون الثاني <input type="color" id="c2" value="#8b2f8f"></label>
+  <label>الاتجاه <input type="range" id="ang" min="0" max="360" value="135"> <span id="angv">135°</span></label>
+  <code id="css"></code>
+  <button id="copy">انسخ الكود</button>
+  <p class="note">نموذج تجريبي · <a href="../portfolio.html">عودة إلى الأعمال</a></p>
+</div>
+<script>
+const c1=document.getElementById("c1"),c2=document.getElementById("c2"),ang=document.getElementById("ang");
+function up(){
+  const v=`linear-gradient(${ang.value}deg, ${c1.value}, ${c2.value})`;
+  document.body.style.background=v;
+  document.getElementById("css").textContent="background: "+v+";";
+  document.getElementById("angv").textContent=ang.value+"°";
+}
+[c1,c2,ang].forEach(e=>e.addEventListener("input",up));up();
+document.getElementById("copy").onclick=()=>{navigator.clipboard.writeText(document.getElementById("css").textContent);document.getElementById("copy").textContent="تم النسخ ✓";setTimeout(()=>document.getElementById("copy").textContent="انسخ الكود",1500);};
+</script>
+</body>
+</html>
