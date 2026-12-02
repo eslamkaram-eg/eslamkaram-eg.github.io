@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="edu" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#123a2a"/><stop offset="1" stop-color="#0d2137"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#edu)"/>
+  <g opacity=".14" fill="#fff" font-family="Georgia, serif" font-weight="bold">
+    <text x="90" y="180" font-size="150">A</text>
+    <text x="1060" y="620" font-size="150">B</text>
+    <text x="1090" y="200" font-size="110">C</text>
+    <text x="140" y="600" font-size="110">D</text>
+  </g>
+  <rect x="290" y="200" width="700" height="320" rx="26" fill="#f4f5f7"/>
+  <text x="640" y="330" text-anchor="middle" font-family="'Segoe UI', Tahoma, Arial" font-size="72" font-weight="bold" fill="#123a2a">إنجليزي تالتة إعدادي</text>
+  <text x="640" y="415" text-anchor="middle" font-family="'Segoe UI', Tahoma, Arial" font-size="40" fill="#1e8f5a">شرح المنهج درس درس</text>
+  <rect x="540" y="450" width="200" height="6" fill="#1e8f5a"/>
+</svg>
