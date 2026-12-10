@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — Eslam Karam</title>
+<meta name="description" content="Every project I have actually built: automations, Arabic business apps, a 60-sound UI pack, a bookkeeping workbook, five Android apps, subtitling and caption QC. Each card names the problem, what was built, the measured result and a link to the code or the tool.">
+<style>
+  :root{--bg:#0f1a2b;--card:#16233a;--line:#26364f;--gold:#d4af37;--ink:#e8edf5;--dim:#9fb0c7}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:48px 22px 80px}
+  a{color:var(--gold)}
+  h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+  h2{font-size:21px;margin:40px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+  h3{font-size:17px;margin:0 0 4px}
+  p{margin:0 0 12px}
+  .lead{color:var(--dim);font-size:18px}
+  .meta{color:var(--dim);font-size:14px;margin-bottom:26px}
+  .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:13px;color:var(--dim);margin:0 6px 6px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+  .card .row{margin:8px 0 0}
+  .k{color:var(--gold);font-size:12px;letter-spacing:.8px;text-transform:uppercase;display:block;margin-bottom:1px}
+  .links{font-size:14px;margin-top:10px;color:var(--dim)}
+  .links a{margin-right:14px}
+  .note{font-size:14px;color:var(--dim);border-left:3px solid var(--gold);padding-left:12px;margin-top:22px}
+  footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;font-size:14px;color:var(--dim)}
+  .nav{margin-bottom:26px;font-size:14px}
+  .nav a{margin-right:14px;text-decoration:none}
+  .count{font-size:14px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav"><a href="../">Eslam Karam</a><a href="../services/">Services</a><a href="index.html">Projects</a><a href="../hub.html">hub</a><a href="../portfolio.html">Portfolio</a></div>
+
+  <h1>Projects</h1>
+  <p class="lead">Things I built, ran, and can show. Every card gives the problem, what I built, the result and a link to the code or the tool itself.</p>
+  <p class="meta">14 projects · no client logos and no client names, because there are none to name yet · every number below comes from a run I did, not from an estimate</p>
+
+  <h2>Automation</h2>
+
+  <div class="card">
+    <h3>Lead Radar — an n8n Jobs feed turned into a ranked digest</h3>
+    <span class="tag">n8n</span><span class="tag">Python</span><span class="tag">de-duplication</span>
+    <div class="row"><span class="k">Problem</span>The public n8n Jobs feed is noisy: repeats, unpaid posts, commission-only gigs, no contact address.</div>
+    <div class="row"><span class="k">Built</span>An importable 12-node n8n workflow (schedule, HTTP feed, split, filter, persistent Remove Duplicates, limit, per-topic fetch, code scoring, sort, digest, file writes) plus a standalone Python implementation of the same pipeline, so the logic can be checked without an n8n instance.</div>
+    <div class="row"><span class="k">Result</span>13 topics scanned, 6 ranked and shown, 3 with a public contact address, in 8.37 s. The second run took 0.99 s and wrote 0 new rows while keeping the previous digest; a stateless version re-writes all 13 rows every run.</div>
+    <div class="links">Code: <a href="https://github.com/jamesronaldo4711-pixel/lead-radar">github.com/jamesronaldo4711-pixel/lead-radar</a></div>
+  </div>
+
+  <div class="card">
+    <h3>Idempotent webhook sink — de-dupe and retry before the sheet or CRM write</h3>
+    <span class="tag">Node.js</span><span class="tag">n8n</span><span class="tag">retries</span>
+    <div class="row"><span class="k">Problem</span>Webhook providers deliver at least once. Most builds append every delivery, so duplicates land in the sheet, and a 5xx from the destination silently loses the event.</div>
+    <div class="row"><span class="k">Built</span>A receiver that de-duplicates on <code>event_id</code> with persistent history, and a bounded retry with exponential backoff, delivered both as code and as an importable n8n workflow.</div>
+    <div class="row"><span class="k">Result</span>On a 1,000-event stream with 100 duplicate deliveries and a destination failing 5% of calls: a naive sink wrote 89 duplicate rows and lost 51 events (94.9% coverage); this one wrote 1,000 unique rows, 0 duplicates, 0 lost, 45 recovered by retry, in 108 ms.</div>
+    <div class="links">Code and report: <a href="https://github.com/jamesronaldo4711-pixel/webhook-sink">github.com/jamesronaldo4711-pixel/webhook-sink</a></div>
+  </div>
+
+  <h2>Arabic business apps</h2>
+
+  <div class="card">
+    <h3>Fatoura <span dir="rtl">فاتورة</span> — invoicing and quotations</h3>
+    <span class="tag">vanilla JS</span><span class="tag">offline</span><span class="tag">RTL</span>
+    <div class="row"><span class="k">Problem</span>A freelancer in Egypt needs an Arabic invoice with a tax block and bank details, and does not want a monthly subscription or to upload client data to someone's server.</div>
+    <div class="row"><span class="k">Built</span>Dashboard, business details, invoices with due dates, quotations, client records saved with the invoice, line items with quantity and unit price, discount, a tax percentage, and bank details printed on the document. No backend: the data stays in the browser.</div>
+    <div class="row"><span class="k">Result</span>Runs offline in the browser and opens with no install. Arabic interface, right to left.</div>
+    <div class="links"><a href="https://jamesronaldo4711-pixel.github.io/fatoura-invoice-studio/">Open the app</a><a href="https://github.com/jamesronaldo4711-pixel/fatoura-invoice-studio">Source</a></div>
+  </div>
+
+  <div class="card">
+    <h3>Mawid <span dir="rtl">موعد</span> — appointment booking</h3>
+    <span class="tag">vanilla JS</span><span class="tag">offline</span><span class="tag">WhatsApp</span>
+    <div class="row"><span class="k">Problem</span>A clinic or salon books on paper or WhatsApp threads: slots collide, and nobody knows the day's totals.</div>
+    <div class="row"><span class="k">Built</span>Services with a duration and a price, opening hours per weekday, a slot length, a day grid of free and taken slots, a booking form that blocks a taken slot, a day list with done and cancel, daily totals including the day's revenue, a pre-filled WhatsApp confirmation per booking, and an A4 print of the day's schedule.</div>
+    <div class="row"><span class="k">Result</span>Runs entirely in the browser with no server, no account and no monthly fee.</div>
+    <div class="links"><a href="https://jamesronaldo4711-pixel.github.io/mawid-booking/">Open the app</a><a href="https://github.com/jamesronaldo4711-pixel/mawid-booking">Source</a></div>
+  </div>
+
+  <div class="card">
+    <h3>Dokkan <span dir="rtl">دكان</span> — catalogue with a WhatsApp checkout</h3>
+    <span class="tag">vanilla JS</span><span class="tag">RTL</span><span class="tag">mobile-first</span>
+    <div class="row"><span class="k">Problem</span>A small shop either pays commission to a platform or takes orders in a chat it has to retype.</div>
+    <div class="row"><span class="k">Built</span>Products grouped by category with live search, a cart drawer with quantity controls and a running total, and an order that leaves as a ready-written WhatsApp message with every line, the total, the customer's name and their address or note. Shop name, number, currency and the product list sit in one object at the top of the script.</div>
+    <div class="row"><span class="k">Result</span>No server, no cart database, no commission. Arabic RTL, no dependencies.</div>
+    <div class="links"><a href="https://jamesronaldo4711-pixel.github.io/dokkan-catalog/">Open the app</a><a href="https://github.com/jamesronaldo4711-pixel/dokkan-catalog">Source</a></div>
+  </div>
+
+  <h2>Audio and subtitles</h2>
+
+  <div class="card">
+    <h3>Notification and Reward Sounds — 60 original UI sounds</h3>
+    <span class="tag">audio</span><span class="tag">on sale</span>
+    <div class="row"><span class="k">Problem</span>Game and app interfaces need a consistent set of very short sounds, not a pile of library files with different levels and lengths.</div>
+    <div class="row"><span class="k">Built</span>60 sounds synthesised for the pack in seven families: 12 message chimes, 10 urgent alerts, 10 reward and level-up arpeggios, 8 coin and collect, 10 transition whooshes, 6 toggles, 4 taps. WAV 44.1 kHz, 16-bit stereo, and the same 60 in MP3 at 192 kbps.</div>
+    <div class="row"><span class="k">Result</span>Durations 0.03 s to 0.52 s, peak-normalised with short fades and no clipping. Finished and on sale, with a free 10-sound sampler.</div>
+    <div class="links"><a href="https://ronaldojames2.gumroad.com/l/notification-reward-sounds">The pack</a><a href="https://ronaldojames2.gumroad.com/l/notification-sounds-free-sampler">Free 10-sound sampler</a><a href="../services/sound.html">Details</a></div>
+  </div>
+
+  <div class="card">
+    <h3>Video edit with burned-in captions — "Night Bus Horror Story"</h3>
+    <span class="tag">editing</span><span class="tag">subtitles</span>
+    <div class="row"><span class="k">Problem</span>An episode of an English storytelling series needed a cut, titles, sound and subtitles delivered as one job, because a caption that ignores the cut has to be redone.</div>
+    <div class="row"><span class="k">Built</span>Long-form edit with pacing, audio levelling, titles and platform export specs, plus vertical 9:16 cutdowns with captions burned in, and SRT/VTT files for the flat cut.</div>
+    <div class="row"><span class="k">Result</span>A finished 3:18 episode and its subtitle file: 65 lines, checked against a rule set fixed before the check (42 characters per line, two lines maximum, 20 characters per second).</div>
+    <div class="links"><a href="https://jamesronaldo4711-pixel.github.io/portfolio/">Watch the episode</a><a href="https://jamesronaldo4711-pixel.github.io/portfolio/ar/sample-transcription.html">Transcription sample</a><a href="../services/video-subtitles.html">Details</a></div>
+  </div>
+
+  <div class="card">
+    <h3>Caption compliance API — SRT and VTT scoring</h3>
+    <span class="tag">API</span><span class="tag">QA</span>
+    <div class="row"><span class="k">Problem</span>Caption files are checked by eye, so line length, reading speed and minimum duration get missed, and the rule set changes between reviewers.</div>
+    <div class="row"><span class="k">Built</span>A small API that reads SRT and VTT subtitle files and scores every cue on line length, reading speed and minimum duration, so the same rule set applies to every file.</div>
+    <div class="row"><span class="k">Result</span>Used to run the measured caption QC above: 65 cues checked against the written rules rather than by eye.</div>
+    <div class="links"><a href="../services/qa.html">Sample and method</a></div>
+  </div>
+
+  <h2>Finance and bookkeeping</h2>
+
+  <div class="card">
+    <h3>Month-end bookkeeping and ERP control workbook</h3>
+    <span class="tag">Excel</span><span class="tag">controls</span>
+    <div class="row"><span class="k">Problem</span>A small trading company closes its books in Excel, where the trial balance, P&amp;L, balance sheet and bank reconciliation drift apart the moment someone edits a number.</div>
+    <div class="row"><span class="k">Built</span>A workbook where the journal is the only input and the trial balance, P&amp;L, balance sheet and bank reconciliation are all calculated from it, with four control cells that say whether the numbers still hold.</div>
+    <div class="row"><span class="k">Result</span>A downloadable workbook plus a written case note: where the workbook is the right answer, and the point at which the same chart of accounts and controls should move into Odoo or Zoho Books.</div>
+    <div class="links"><a href="../erp-dl-workbook.html">Download the workbook</a><a href="../erp.html">Read the case note</a></div>
+  </div>
+
+  <div class="card">
+    <h3>Accounting and financial reporting page</h3>
+    <span class="tag">accounting</span><span class="tag">reporting</span>
+    <div class="row"><span class="k">Problem</span>Accounting work is usually sold with a list of promises and no artefact you can open.</div>
+    <div class="row"><span class="k">Built</span>A page that shows the actual deliverables: the workbook, the case note and the reporting samples, with the method and the limits written next to them.</div>
+    <div class="row"><span class="k">Result</span>Live and open, with the downloads attached to the same page.</div>
+    <div class="links"><a href="../portfolio/ar/accounting/">Open the page</a></div>
+  </div>
+
+  <h2>Apps and web tools</h2>
+
+  <div class="card">
+    <h3>Five Android apps — <span dir="rtl">اليقين</span></h3>
+    <span class="tag">Android</span><span class="tag">offline</span><span class="tag">no data collected</span>
+    <div class="row"><span class="k">Problem</span>Egyptian everyday calculations (customs on an import, land in feddan and qirat, net salary for 2026, Arabic touch typing, inheritance shares) are done by hand or in scattered spreadsheets.</div>
+    <div class="row"><span class="k">Built</span>Five installable apps: customs estimate on 2026 rates with the 15,000 EGP exemption, Egyptian units with gold price by karat, net salary after tax and insurance with the employer cost, a graded Arabic touch-typing tutor with a WPM test, and inheritance shares with the Hanafi method including awl and radd.</div>
+    <div class="row"><span class="k">Result</span>Free trial builds you can download and install. The apps work offline and collect no personal data.</div>
+    <div class="links"><a href="../store.html">Download the five apps</a><a href="../privacy-policy.html">Privacy</a></div>
+  </div>
+
+  <div class="card">
+    <h3>Free browser calculators</h3>
+    <span class="tag">web tools</span><span class="tag">client-side</span>
+    <div class="row"><span class="k">Problem</span>Quick calculations online usually mean a signup, an ad wall, or your numbers sent to a server.</div>
+    <div class="row"><span class="k">Built</span>Percentage, monthly loan installment, a zakat estimate with the nisab stated, and a word and character counter. Everything runs inside the page; nothing is sent anywhere.</div>
+    <div class="row"><span class="k">Result</span>Open and free, no account, no data leaving the browser.</div>
+    <div class="links"><a href="../apps.html">Open the tools</a></div>
+  </div>
+
+  <h2>Design and front-end</h2>
+
+  <div class="card">
+    <h3>Tilal brand kit</h3>
+    <span class="tag">brand</span><span class="tag">SVG/PNG</span>
+    <div class="row"><span class="k">Problem</span>A logo exists as one file, and then every channel uses a different crop, colour and size.</div>
+    <div class="row"><span class="k">Built</span>A kit page with the horizontal dark and light logos, a symbol-only mark, a square avatar and a 1584×396 banner, with the files next to their intended use.</div>
+    <div class="row"><span class="k">Result</span>Open the page and take the exact file for the placement.</div>
+    <div class="links"><a href="../design/tilal-brand-kit.html">Open the brand kit</a></div>
+  </div>
+
+  <div class="card">
+    <h3>Front-end demos — clock, gradient, landing</h3>
+    <span class="tag">HTML/CSS/JS</span>
+    <div class="row"><span class="k">Problem</span>Small interface ideas are easier to judge when they run than when they are described.</div>
+    <div class="row"><span class="k">Built</span>Three single-file demos: an analogue-style clock, an animated gradient study, and a one-page landing layout.</div>
+    <div class="row"><span class="k">Result</span>Each opens in the browser with no build step.</div>
+    <div class="links"><a href="../demos/clock.html">Clock</a><a href="../demos/gradient.html">Gradient</a><a href="../demos/landing.html">Landing</a></div>
+  </div>
+
+  <p class="note">Two rules hold on this page: nothing is listed that I did not build and run myself, and no result is written without the run that produced it. If a field you need is not here, it is because there is no real sample for it yet, and I would rather say that than pad the page.</p>
+
+  <footer>
+    <p><strong>Eslam Karam</strong> · remote from Egypt (EET, UTC+2) · jamesronaldo4711@gmail.com · <a href="https://www.linkedin.com/in/eslam-karam-517982453/" rel="me">LinkedIn</a></p>
+    <p>Every sample on these pages is my own work, made from my own material. There are no client logos and no clients named, because there are none to name yet. Nothing here is a stock asset or someone else's file.</p>
+  </footer>
+</div>
+</body>
+</html>
