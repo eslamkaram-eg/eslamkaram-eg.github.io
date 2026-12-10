@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automation and data cleanup — Islam Fouda</title>
+<meta name="description" content="">
+<style>
+:root{--bg:#0f1a2b;--card:#16233a;--line:#26364f;--gold:#d4af37;--ink:#e8edf5;--dim:#9fb0c7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:48px 22px 80px}
+a{color:var(--gold)}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+h2{font-size:21px;margin:38px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 12px}
+.lead{color:var(--dim);font-size:18px}
+.meta{color:var(--dim);font-size:14px;margin-bottom:28px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:13px;color:var(--dim);margin:0 6px 6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+.card h3{margin-top:0}
+.num{color:var(--gold);font-weight:700}
+ul{margin:0 0 12px;padding-left:20px}
+li{margin:4px 0}
+.note{font-size:14px;color:var(--dim);border-left:3px solid var(--gold);padding-left:12px}
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;font-size:14px;color:var(--dim)}
+.nav{margin-bottom:26px;font-size:14px}
+.nav a{margin-right:14px;text-decoration:none}
+</style></head><body><div class="wrap">
+<div class="nav"><a href="./">Islam Fouda</a><a href="automation.html">Automation</a><a href="video-subtitles.html">Video &amp; subtitles</a><a href="brand-design.html">Brand &amp; design</a><a href="sound.html">Sound</a><a href="qa.html">QA</a><a href="apps.html">Apps</a></div>
+
+<h1>Automation and data cleanup</h1>
+<p class="lead">I take the file that breaks your spreadsheet and give back a sheet that holds, plus the numbers that show it held.</p>
+
+<h2>1. Scanned table to Excel</h2>
+<p>A paper-looking price list read with OCR, parsed into a sheet with formulas and a summary tab.</p>
+<ul>
+<li><span class="num">12 of 12</span> rows recovered from the scan.</li>
+<li>Every row checked line by line against the source image, not just spot-checked.</li>
+</ul>
+<p>The source scan and the finished sheet travel together as a pair, so you can check the result against the original.</p>
+
+<h2>2. Invoice cleanup</h2>
+<p>42 messy invoice rows cleaned down to 34 real ones, with a formula summary sheet on top.</p>
+<ul>
+<li><span class="num">42 → 34</span> rows after removing duplicates and blanks.</li>
+<li>Summary built with formulas, so it updates when rows change.</li>
+</ul>
+
+<h2>3. Three daily exports into one sheet</h2>
+<p>Mixed date formats, inconsistent name casing, currency written as text ("450 EGP"), empty cells. Merged into one sheet with a by-customer tab and a by-item tab.</p>
+<ul>
+<li><span class="num">3</span> source files, one output.</li>
+<li>Currency turned from text into numbers, so totals actually sum.</li>
+</ul>
+
+<h2>4. Python where a spreadsheet is the wrong tool</h2>
+<p>Small, well-defined scripts: read a folder of files, normalise, write one report. I keep the script readable and hand it over with the output, so you are not dependent on me to run it again.</p>
+
+<h2>What I need to start</h2>
+<ul>
+<li>The files as they are, however messy.</li>
+<li>What the output has to look like, or the report you already use.</li>
+<li>One example of a row you consider correct.</li>
+</ul>
+<p class="note">I do not claim a tool that runs unattended on your account. What I deliver is the working sheet or script plus the evidence that it is right.</p>
+
+<footer>
+<p><strong>Islam Fouda</strong> · remote from Egypt (EET, UTC+2) · jamesronaldo4711@gmail.com</p>
+<p>Every sample on these pages is my own work, made from my own material. There are no client logos and no clients named, because there are none to name yet. Nothing here is a stock asset or someone else's file.</p>
+</footer>
+</div></body></html>
