@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QA and test documentation — Islam Fouda</title>
+<meta name="description" content="Test plan, executed cases, defect report and verdict on a live site and an API, plus a measured caption QC sample.">
+<style>
+:root{--bg:#0f1a2b;--card:#16233a;--line:#26364f;--gold:#d4af37;--ink:#e8edf5;--dim:#9fb0c7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:48px 22px 80px}
+a{color:var(--gold)}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+h2{font-size:21px;margin:38px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 12px}
+.lead{color:var(--dim);font-size:18px}
+.meta{color:var(--dim);font-size:14px;margin-bottom:28px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:13px;color:var(--dim);margin:0 6px 6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+.card h3{margin-top:0}
+.num{color:var(--gold);font-weight:700}
+ul{margin:0 0 12px;padding-left:20px}
+li{margin:4px 0}
+.note{font-size:14px;color:var(--dim);border-left:3px solid var(--gold);padding-left:12px}
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;font-size:14px;color:var(--dim)}
+.nav{margin-bottom:26px;font-size:14px}
+.nav a{margin-right:14px;text-decoration:none}
+</style></head><body><div class="wrap">
+<div class="nav"><a href="./">Islam Fouda</a><a href="automation.html">Automation</a><a href="video-subtitles.html">Video &amp; subtitles</a><a href="brand-design.html">Brand &amp; design</a><a href="sound.html">Sound</a><a href="qa.html">QA</a><a href="apps.html">Apps</a></div>
+
+<h1>QA and test documentation</h1>
+<p class="lead">Real test documentation on real systems: a test plan, executed cases, a defect report with steps to reproduce, and a summary with a verdict. The systems under test are ones I built and maintain, so every finding can be checked against a live URL.</p>
+
+<h2>What was tested</h2>
+<ul>
+<li><strong>A static Arabic news portal</strong>, live in production: 13 sourced articles, tools pages, app demos, five Android packages for download, 10 URLs in the sitemap.</li>
+<li><strong>A caption compliance API</strong>: it reads SRT and VTT subtitle files and scores every cue on line length, reading speed and mixed-direction runs (Latin words or digits inside an Arabic line).</li>
+</ul>
+
+<h2>Results</h2>
+<ul>
+<li><span class="num">38</span> cases planned, <span class="num">38</span> executed: <span class="num">20</span> passed, <span class="num">18</span> failed.</li>
+<li>The failures resolve to <span class="num">12</span> findings: 0 critical, 0 high, <span class="num">3</span> medium, <span class="num">7</span> low, 2 informational.</li>
+<li>Every failure was reproduced twice before it was filed.</li>
+</ul>
+
+<h3>The three medium findings</h3>
+<ul>
+<li>Secondary and meta text fails WCAG 2.1 AA contrast: 1.94:1 and 3.72:1 against a 4.5:1 threshold.</li>
+<li>No visible keyboard focus indicator anywhere in the stylesheet.</li>
+<li>Five sub-pages carry no site navigation, so a reader who lands on one has no way back into the site.</li>
+</ul>
+<p>Verdict recorded in the summary: fit for reading, not yet fit for release to a wide audience. No blocking defect, but the three medium findings hit accessibility and navigation.</p>
+
+<h2>Method</h2>
+<ul>
+<li>Manual functional, regression and exploratory passes.</li>
+<li>HTTP status, time to first byte and response headers with <code>curl</code>.</li>
+<li>Full link crawl, plus a sitemap-versus-actual-links diff.</li>
+<li>Stylesheet and markup inspection: focus rules, media queries, ARIA, landmarks, heading structure.</li>
+<li>WCAG 2.1 contrast computed on the measured foreground and background pairs.</li>
+<li>Android package integrity: ZIP structure validation and SHA-256 checksums.</li>
+<li>API requests with Python <code>requests</code>, checking status codes and JSON payloads.</li>
+</ul>
+
+<h2>The documents</h2>
+<p><a href="https://drive.google.com/drive/folders/1_YUJnQKWSLXowRkZFyPOqa59WqNSn-Ys">The full document set</a>: test plan, 38 test cases with steps, expected and actual result, the defect report, the test summary and the API test report.</p>
+<p>Single documents, if you want to read one thing: <a href="https://files.instinct.com/vajbxzuba2zg-a-qa-audit-of-one-page">an audit of one page</a>, <a href="https://files.instinct.com/filgw2wu52jm-a-26-check-test-plan-for">a 26-check test plan</a>, <a href="https://files.instinct.com/tgjjtzopcfg-six-real-defects-on-my-portfolio">six real defects found on my own portfolio</a>.</p>
+
+<h2>Second sample: caption QC, measured</h2>
+<p>A 3:18 subtitle file, 65 lines, checked against a rule set fixed before the check: 42 characters per line and two lines maximum, 20 characters per second, one second minimum per line, 40 ms gap between lines, no break inside a phrase.</p>
+<ul>
+<li><strong>Text untouched.</strong> 430 words before, 430 after, same order. No word deleted, added or replaced.</li>
+<li><span class="num">18</span> notes in 65 lines: <span class="num">3</span> on reading speed and timing, <span class="num">15</span> where a line broke in the middle of a phrase.</li>
+<li><strong>Six lines retimed</strong>, the ones over the reading-speed limit; the time came from the neighbouring line that had slack, running at 8.7 and 11.1 characters per second.</li>
+<li><strong>The rules re-run on the fixed file: 0 notes.</strong> Fastest line 19.8 characters per second, longest line 42 characters, smallest gap 40 ms.</li>
+</ul>
+
+<h2>What I do not claim</h2>
+<p class="note">No automation framework was used on this project. The repeatable checks are Python scripts and curl, run by hand, and the exploratory passes are manual. If you need a Selenium, Cypress or Postman suite built, that is work I have not shown here and will not pretend to have done. Everything above was produced on my own products: no client system, no client data, no third-party confidential material.</p>
+
+<footer>
+<p><strong>Islam Fouda</strong> · remote from Egypt (EET, UTC+2) · jamesronaldo4711@gmail.com</p>
+<p>Every sample on these pages is my own work, made from my own material. There are no client logos and no clients named, because there are none to name yet. Nothing here is a stock asset or someone else's file.</p>
+</footer>
+</div></body></html>
