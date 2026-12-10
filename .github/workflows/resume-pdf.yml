@@ -1,0 +1,24 @@
+name: resume-pdf
+on:
+  push:
+    paths:
+      - resume-src.b64
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode resume PDF
+        run: |
+          base64 -d resume-src.b64 > Eslam_Karam_Resume.pdf
+          ls -l Eslam_Karam_Resume.pdf
+      - name: Commit
+        run: |
+          git config user.name "Eslam Karam"
+          git config user.email "jamesronaldo4711@gmail.com"
+          git add Eslam_Karam_Resume.pdf
+          git commit -m "Update resume PDF content" || echo "no change"
+          git push
