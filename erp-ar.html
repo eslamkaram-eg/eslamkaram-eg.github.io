@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دفتر محاسبة بمفاتيح تحكم — إسلام فودة</title>
+<meta name="description" content="ملف إقفال شهري: القيد اليومي هو المدخل الوحيد، وميزان المراجعة وقائمة الدخل والميزانية ومطابقة البنك كلها محسوبة منه، مع خلايا تحكم تثبت أن الأرقام متماسكة.">
+<style>
+  :root{--navy:#1F3864;--ink:#16181d;--muted:#5b6270;--line:#e3e6ec;--bg:#fbfbfd;--soft:#f2f6fc}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 "Noto Kufi Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:44px 22px 72px}
+  h1{font-size:28px;line-height:1.4;margin:0 0 12px;color:var(--navy)}
+  .lede{font-size:17px;color:#333;margin:0 0 26px}
+  h2{font-size:19px;margin:36px 0 10px;color:var(--navy)}
+  p{margin:0 0 14px}
+  ul{margin:0 0 16px;padding-right:22px;padding-left:0}
+  li{margin-bottom:7px}
+  .box{background:var(--soft);border-right:3px solid var(--navy);padding:16px 18px;margin:22px 0;border-radius:6px 0 0 6px}
+  .warn{background:#fff4e5;border-right:3px solid #c55a11;padding:16px 18px;margin:22px 0;border-radius:6px 0 0 6px}
+  table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:15px}
+  th{background:var(--navy);color:#fff;text-align:right;padding:9px 11px;font-weight:600}
+  td{border:1px solid var(--line);padding:9px 11px;vertical-align:top;background:#fff}
+  .dl{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 8px}
+  .btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;padding:12px 18px;border-radius:8px;font-weight:600}
+  .btn.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+  .small{font-size:13.5px;color:var(--muted)}
+  .num{direction:ltr;unicode-bidi:embed}
+  footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--muted)}
+  a{color:var(--navy)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>إقفال شهري يقدر يثبت نفسه</h1>
+  <p class="lede">ملف محاسبة وتحكم لشركة تجارية صغيرة: القيد اليومي هو المدخل الوحيد، وميزان المراجعة وقائمة الدخل والميزانية ومطابقة البنك كلها محسوبة منه. أربع خلايا تحكم تقول إن كانت الأرقام لسه متماسكة.</p>
+
+  <div class="box"><strong>ليه الملف موجود.</strong> أغلب الشركات الصغيرة بتقفل الشهر بإعادة كتابة الأرقام في أربع شيتات. الربح في قائمة الدخل والربح اللي بتفرضه الميزانية يبعدوا عن بعض، والبنك «تقريبًا» بيتطابق، ولما صاحب الشركة يسأل الرقم ده جاي منين يكون الجواب «فلان افتكر كده». الملف ده بيشيل إعادة الكتابة، فالتقارير ما ينفعش تختلف، والخطأ يبان كرقم مش كشك.</p>
+
+  <h2>اللي جوّه الملف</h2>
+  <table>
+    <tr><th style="width:30%">الشيت</th><th>محتواه</th></tr>
+    <tr><td>01 CoA</td><td><span class="num">22</span> حساب بأرصدة افتتاحية. المكان الوحيد اللي يتكتب فيه رصيد افتتاحي.</td></tr>
+    <tr><td>02 Journal</td><td><span class="num">19</span> قيد مزدوج في <span class="num">44</span> سطر، وكل سطر شايل مرجع مستنده.</td></tr>
+    <tr><td>03 Ledger</td><td>رصيد افتتاحي، مدين، دائن، ورصيد ختامي لكل حساب، محسوب من القيد اليومي.</td></tr>
+    <tr><td>04 Trial Balance</td><td>الافتتاحي + حركة الفترة لكل حساب، مقسوم مدين ودائن، مع صف تحكم.</td></tr>
+    <tr><td>05 P&amp;L</td><td>إيرادات ومصروفات مسحوبة بنوع الحساب. مفيش رقم مكتوب بإيد في الشيت ده.</td></tr>
+    <tr><td>06 Balance Sheet</td><td>أصول والتزامات وحقوق ملكية + ربح الفترة من قائمة الدخل، مع تحكم توازن.</td></tr>
+    <tr><td>07 Bank Rec</td><td>كشف البنك مقابل الدفاتر، بندين توقيت، وتحكم مطابقة.</td></tr>
+  </table>
+
+  <h2>اختبرته بكسر الملف</h2>
+  <table>
+    <tr><th style="width:26%">الاختبار</th><th style="width:32%">غيّرت إيه</th><th>الملف قال إيه</th></tr>
+    <tr><td>الأساس</td><td>مفيش</td><td>فرق القيد <span class="num">0</span> · ميزان المراجعة BALANCED (<span class="num">1,984,317</span> في الطرفين) · الميزانية BALANCED (أصول <span class="num">1,362,133</span> = التزامات <span class="num">618,400</span> + ملكية <span class="num">743,733</span>) · البنك RECONCILED (<span class="num">318,570</span> في الطرفين)</td></tr>
+    <tr><td>مسحت سطر دائن</td><td>شلت دائن <span class="num">68,400</span> من قيد شراء المعدات</td><td>فرق القيد <span class="num">68,400</span> · ميزان المراجعة CHECK · الميزانية CHECK · مطابقة البنك CHECK. الأربعة مسكوه.</td></tr>
+    <tr><td>غلطت في تصنيف مدين</td><td>نقلت إيجار <span class="num">25,000</span> على حساب الكهرباء</td><td>كله فضل BALANCED، وقائمة الدخل بقت إيجار <span class="num">0</span> وكهرباء <span class="num">31,000</span>.</td></tr>
+  </table>
+
+  <div class="warn"><strong>الحد الأمين.</strong> مفاتيح التحكم دي بتمسك عدم التوازن، مش الغلط في التصنيف. قيد متوازن بحساب غلط بيعدّي من كل الفحوصات في الملف. مسك الحالة دي مراجعة على المستندات، وعشان كده كل سطر في القيد شايل مرجع. أنا بكتب الحد ده بدل ما أسيب الخلايا الخضراء توحي بأكتر مما تثبته.</div>
+
+  <h2>نزّل الملفات</h2>
+  <div class="dl">
+    <a class="btn" href="erp-workbook-sample.xlsx" download>ملف الإكسل (.xlsx)</a>
+    <a class="btn alt" href="erp-case-note.pdf" target="_blank" rel="noopener">مذكرة الحالة (PDF)</a>
+    <a class="btn alt" href="cv-accounting-systems.pdf" target="_blank" rel="noopener">السيرة (PDF)</a>
+  </div>
+  <p class="small">كل الأسماء والفواتير والأرقام في الملف بيانات توضيحية مكتوبة لبيان طريقة العمل. مفيش عميل ولا شركة حقيقية ممثلة. الملف بمعادلات حيّة، فتقدر تحط أرصدتك الافتتاحية وقيدك وتلاقي كل حاجة اتحسبت من جديد.</p>
+
+  <h2>اللي الملف مش بيعمله</h2>
+  <ul>
+    <li>عملة واحدة. إعادة تقييم العملات المتعددة مش مبنية فيه.</li>
+    <li>المخزون بيتكتب كقيود تكلفة مبيعات يدوية، مش نظام تكلفة مستمر.</li>
+    <li>الأصول الثابتة حساب واحد وقيد إهلاك واحد، مش سجل أصول كامل.</li>
+    <li>مفيش نموذج إقرار ضريبة قيمة مضافة: حسابات الضريبة موجودة وصحيحة، لكن الإقرار نفسه مش بيتولد.</li>
+    <li>مفيش دورة موافقات ولا صلاحيات مستخدمين ولا سجل تدقيق نظامي. ده اللي بيديه الـERP والملف لأ.</li>
+  </ul>
+
+  <h2>الحد الفاصل مع الـERP</h2>
+  <p>الملف ده هو الجواب الصح لشركة بتقفل دفاترها في إكسل النهاردة: ملف واحد، بيشتغل أوفلاين، ومن غير ترخيص. بيبطل يكون الجواب الصح لما أكتر من شخص يقيّد في نفس الوقت، أو لما المخزون يتحرك أوتوماتيك مع كل فاتورة، أو لما المراجع يحتاج سجل نظام مش عمود مرجع. ساعتها نفس دليل الحسابات ونفس انضباط القيد ونفس مفاتيح التحكم تنتقل لأودو أو Zoho Books أو نظام مشابه، والملف يفضل الطبقة اللي بتفحص النظام.</p>
+
+  <footer>
+    إسلام فودة &middot; محاسبة وتقارير مالية في إكسل &middot; <a href="mailto:jamesronaldo4711@gmail.com">jamesronaldo4711@gmail.com</a><br>
+    English: <a href="erp.html">English page</a> &middot; صفحة الخدمة: <a href="accounting.html">خدمات المحاسبة</a>
+  </footer>
+</div>
+</body>
+</html>
