@@ -36,7 +36,7 @@
 
   <h1>Projects</h1>
   <p class="lead">Things I built, ran, and can show. Every card gives the problem, what I built, the result and a link to the code or the tool itself.</p>
-  <p class="meta">14 projects · no client logos and no client names, because there are none to name yet · every number below comes from a run I did, not from an estimate</p>
+  <p class="meta">15 projects · no client logos and no client names, because there are none to name yet · every number below comes from a run I did, not from an estimate</p>
 
   <h2>Automation</h2>
 
@@ -56,6 +56,15 @@
     <div class="row"><span class="k">Built</span>A receiver that de-duplicates on <code>event_id</code> with persistent history, and a bounded retry with exponential backoff, delivered both as code and as an importable n8n workflow.</div>
     <div class="row"><span class="k">Result</span>On a 1,000-event stream with 100 duplicate deliveries and a destination failing 5% of calls: a naive sink wrote 89 duplicate rows and lost 51 events (94.9% coverage); this one wrote 1,000 unique rows, 0 duplicates, 0 lost, 45 recovered by retry, in 108 ms.</div>
     <div class="links">Code and report: <a href="https://github.com/jamesronaldo4711-pixel/webhook-sink">github.com/jamesronaldo4711-pixel/webhook-sink</a></div>
+  </div>
+
+  <div class="card">
+    <h3>Webhook signature guard — HMAC verification, timestamp window, replay block</h3>
+    <span class="tag">Node.js</span><span class="tag">HMAC-SHA256</span><span class="tag">n8n</span>
+    <div class="row"><span class="k">Problem</span>A receiver that checks nothing writes a forged request, writes the same row twice when a delivery is replayed, and accepts a captured request re-sent weeks later.</div>
+    <div class="row"><span class="k">Built</span>An HTTP receiver that verifies an HMAC-SHA256 signature over the raw body, enforces a timestamp window, and blocks a repeated event id, plus the seeded benchmark that produces the numbers, and the same logic as an importable n8n workflow. No dependencies.</div>
+    <div class="row"><span class="k">Result</span>On 2,000 seeded deliveries (1,654 valid, 202 forged, 102 replays, 42 stale): a naive receiver accepted all 2,000 and wrote 346 invalid rows; this one accepted 1,668 and rejected 332 (202 bad signature, 88 replay, 42 stale), rejected 0 valid deliveries, in 33.52 ms (16.76 µs per event). The 14 invalid events that got through are replays whose original was itself rejected, stated in the report.</div>
+    <div class="links">Code and report: <a href="https://github.com/jamesronaldo4711-pixel/signature-guard">github.com/jamesronaldo4711-pixel/signature-guard</a></div>
   </div>
 
   <h2>Arabic business apps</h2>
