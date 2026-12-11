@@ -46,7 +46,7 @@
     <div class="row"><span class="k">Problem</span>The public n8n Jobs feed is noisy: repeats, unpaid posts, commission-only gigs, no contact address.</div>
     <div class="row"><span class="k">Built</span>An importable 12-node n8n workflow (schedule, HTTP feed, split, filter, persistent Remove Duplicates, limit, per-topic fetch, code scoring, sort, digest, file writes) plus a standalone Python implementation of the same pipeline, so the logic can be checked without an n8n instance.</div>
     <div class="row"><span class="k">Result</span>13 topics scanned, 6 ranked and shown, 3 with a public contact address, in 8.37 s. The second run took 0.99 s and wrote 0 new rows while keeping the previous digest; a stateless version re-writes all 13 rows every run.</div>
-    <div class="links">Code: <a href="https://github.com/jamesronaldo4711-pixel/lead-radar">github.com/jamesronaldo4711-pixel/lead-radar</a></div>
+    <div class="links">Code: <a href="https://github.com/eslamkaram-eg/lead-radar">github.com/eslamkaram-eg/lead-radar</a></div>
   </div>
 
   <div class="card">
@@ -55,7 +55,7 @@
     <div class="row"><span class="k">Problem</span>Webhook providers deliver at least once. Most builds append every delivery, so duplicates land in the sheet, and a 5xx from the destination silently loses the event.</div>
     <div class="row"><span class="k">Built</span>A receiver that de-duplicates on <code>event_id</code> with persistent history, and a bounded retry with exponential backoff, delivered both as code and as an importable n8n workflow.</div>
     <div class="row"><span class="k">Result</span>On a 1,000-event stream with 100 duplicate deliveries and a destination failing 5% of calls: a naive sink wrote 89 duplicate rows and lost 51 events (94.9% coverage); this one wrote 1,000 unique rows, 0 duplicates, 0 lost, 45 recovered by retry, in 108 ms.</div>
-    <div class="links">Code and report: <a href="https://github.com/jamesronaldo4711-pixel/webhook-sink">github.com/jamesronaldo4711-pixel/webhook-sink</a></div>
+    <div class="links">Code and report: <a href="https://github.com/eslamkaram-eg/webhook-sink">github.com/eslamkaram-eg/webhook-sink</a></div>
   </div>
 
   <div class="card">
@@ -64,7 +64,7 @@
     <div class="row"><span class="k">Problem</span>A receiver that checks nothing writes a forged request, writes the same row twice when a delivery is replayed, and accepts a captured request re-sent weeks later.</div>
     <div class="row"><span class="k">Built</span>An HTTP receiver that verifies an HMAC-SHA256 signature over the raw body, enforces a timestamp window, and blocks a repeated event id, plus the seeded benchmark that produces the numbers, and the same logic as an importable n8n workflow. No dependencies.</div>
     <div class="row"><span class="k">Result</span>On 2,000 seeded deliveries (1,654 valid, 202 forged, 102 replays, 42 stale): a naive receiver accepted all 2,000 and wrote 346 invalid rows; this one accepted 1,668 and rejected 332 (202 bad signature, 88 replay, 42 stale), rejected 0 valid deliveries, in 33.52 ms (16.76 µs per event). The 14 invalid events that got through are replays whose original was itself rejected, stated in the report.</div>
-    <div class="links">Code and report: <a href="https://github.com/jamesronaldo4711-pixel/signature-guard">github.com/jamesronaldo4711-pixel/signature-guard</a></div>
+    <div class="links">Code and report: <a href="https://github.com/eslamkaram-eg/signature-guard">github.com/eslamkaram-eg/signature-guard</a></div>
   </div>
 
   <h2>Arabic business apps</h2>
@@ -75,7 +75,7 @@
     <div class="row"><span class="k">Problem</span>A freelancer in Egypt needs an Arabic invoice with a tax block and bank details, and does not want a monthly subscription or to upload client data to someone's server.</div>
     <div class="row"><span class="k">Built</span>Dashboard, business details, invoices with due dates, quotations, client records saved with the invoice, line items with quantity and unit price, discount, a tax percentage, and bank details printed on the document. No backend: the data stays in the browser.</div>
     <div class="row"><span class="k">Result</span>Runs offline in the browser and opens with no install. Arabic interface, right to left.</div>
-    <div class="links"><a href="https://jamesronaldo4711-pixel.github.io/fatoura-invoice-studio/">Open the app</a><a href="https://github.com/jamesronaldo4711-pixel/fatoura-invoice-studio">Source</a></div>
+    <div class="links"><a href="https://eslamkaram-eg.github.io/fatoura-invoice-studio/">Open the app</a><a href="https://github.com/eslamkaram-eg/fatoura-invoice-studio">Source</a></div>
   </div>
 
   <div class="card">
@@ -84,7 +84,7 @@
     <div class="row"><span class="k">Problem</span>A clinic or salon books on paper or WhatsApp threads: slots collide, and nobody knows the day's totals.</div>
     <div class="row"><span class="k">Built</span>Services with a duration and a price, opening hours per weekday, a slot length, a day grid of free and taken slots, a booking form that blocks a taken slot, a day list with done and cancel, daily totals including the day's revenue, a pre-filled WhatsApp confirmation per booking, and an A4 print of the day's schedule.</div>
     <div class="row"><span class="k">Result</span>Runs entirely in the browser with no server, no account and no monthly fee.</div>
-    <div class="links"><a href="https://jamesronaldo4711-pixel.github.io/mawid-booking/">Open the app</a><a href="https://github.com/jamesronaldo4711-pixel/mawid-booking">Source</a></div>
+    <div class="links"><a href="https://eslamkaram-eg.github.io/mawid-booking/">Open the app</a><a href="https://github.com/eslamkaram-eg/mawid-booking">Source</a></div>
   </div>
 
   <div class="card">
@@ -93,7 +93,7 @@
     <div class="row"><span class="k">Problem</span>A small shop either pays commission to a platform or takes orders in a chat it has to retype.</div>
     <div class="row"><span class="k">Built</span>Products grouped by category with live search, a cart drawer with quantity controls and a running total, and an order that leaves as a ready-written WhatsApp message with every line, the total, the customer's name and their address or note. Shop name, number, currency and the product list sit in one object at the top of the script.</div>
     <div class="row"><span class="k">Result</span>No server, no cart database, no commission. Arabic RTL, no dependencies.</div>
-    <div class="links"><a href="https://jamesronaldo4711-pixel.github.io/dokkan-catalog/">Open the app</a><a href="https://github.com/jamesronaldo4711-pixel/dokkan-catalog">Source</a></div>
+    <div class="links"><a href="https://eslamkaram-eg.github.io/dokkan-catalog/">Open the app</a><a href="https://github.com/eslamkaram-eg/dokkan-catalog">Source</a></div>
   </div>
 
   <h2>Audio and subtitles</h2>
@@ -113,7 +113,7 @@
     <div class="row"><span class="k">Problem</span>An episode of an English storytelling series needed a cut, titles, sound and subtitles delivered as one job, because a caption that ignores the cut has to be redone.</div>
     <div class="row"><span class="k">Built</span>Long-form edit with pacing, audio levelling, titles and platform export specs, plus vertical 9:16 cutdowns with captions burned in, and SRT/VTT files for the flat cut.</div>
     <div class="row"><span class="k">Result</span>A finished 3:18 episode and its subtitle file: 65 lines, checked against a rule set fixed before the check (42 characters per line, two lines maximum, 20 characters per second).</div>
-    <div class="links"><a href="https://jamesronaldo4711-pixel.github.io/portfolio/">Watch the episode</a><a href="https://jamesronaldo4711-pixel.github.io/portfolio/ar/sample-transcription.html">Transcription sample</a><a href="../services/video-subtitles.html">Details</a></div>
+    <div class="links"><a href="https://eslamkaram-eg.github.io/portfolio/">Watch the episode</a><a href="https://eslamkaram-eg.github.io/portfolio/ar/sample-transcription.html">Transcription sample</a><a href="../services/video-subtitles.html">Details</a></div>
   </div>
 
   <div class="card">
