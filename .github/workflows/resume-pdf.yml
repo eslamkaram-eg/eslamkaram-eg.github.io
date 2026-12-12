@@ -17,7 +17,7 @@ jobs:
           ls -l Eslam_Karam_Resume.pdf
       - name: Commit
         run: |
-          git config user.name "Islam Fouda"
+          git config user.name "Eslam Karam"
           git config user.email "jamesronaldo4711@gmail.com"
           git add Eslam_Karam_Resume.pdf
           git commit -m "Update resume PDF content" || echo "no change"
