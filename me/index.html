@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إسلام كرم — Eslam Karam | مواقع وتطبيقات ويب ومحتوى</title>
+<meta name="description" content="إسلام كرم: بناء مواقع وتطبيقات ويب للموبايل، مونتاج وشورتس، سبتايتل وترجمة، سوشيال ميديا، ضمان جودة، وإدخال بيانات وأتمتة. أعمال حقيقية منشورة.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="إسلام كرم — Eslam Karam">
+<meta property="og:description" content="مواقع وتطبيقات ويب للموبايل، مونتاج وشورتس، سبتايتل وترجمة، سوشيال ميديا، ضمان جودة، إدخال بيانات وأتمتة.">
+<meta property="og:url" content="https://eslamkaram-eg.github.io/me/">
+<style>
+  :root{
+    --ink:#12161f; --muted:#5b6577; --line:#e4e8ef; --bg:#f7f8fb; --card:#fff;
+    --accent:#1f6feb; --accent-soft:#e8f0fe;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;max-width:100%}
+  body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  header.top{position:sticky;top:0;z-index:10;background:rgba(247,248,251,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{font-weight:700;font-size:1.05rem}
+  .brand span{color:var(--muted);font-weight:400;font-size:.85rem;margin-inline-start:8px}
+  nav a{color:var(--ink);font-size:.9rem;margin-inline-start:18px;opacity:.75}
+  nav a:hover{opacity:1;text-decoration:none}
+  .hero{padding:64px 0 40px;display:grid;grid-template-columns:1fr 220px;gap:36px;align-items:center}
+  .hero h1{font-size:2.15rem;line-height:1.3;letter-spacing:-.3px}
+  .hero p.lead{color:var(--muted);font-size:1.05rem;margin-top:14px;max-width:56ch}
+  .hero .meta{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+  .chip{background:var(--accent-soft);color:#0b4fb3;border-radius:999px;padding:6px 14px;font-size:.83rem}
+  .portrait{width:220px;height:220px;border-radius:20px;border:1px solid var(--line);background:#fff}
+  .monogram{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:3.4rem;letter-spacing:2px;color:#0b4fb3;background:linear-gradient(135deg,#e8f0fe 0%,#cfe0ff 100%)}
+  h2.sec{font-size:1.3rem;margin:44px 0 6px}
+  p.sec-sub{color:var(--muted);font-size:.92rem;margin-bottom:22px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .card h3{font-size:1.02rem;margin-bottom:2px}
+  .card .en{display:block;color:var(--muted);font-size:.78rem;letter-spacing:.2px;margin-bottom:10px;direction:ltr;text-align:right}
+  .card p{font-size:.92rem;color:#2a3242}
+  .card .out{margin-top:10px;font-size:.85rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+  .card .out b{color:var(--ink);font-weight:600}
+  .work{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+  .shot{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit}
+  .shot img{width:100%;height:170px;object-fit:cover;object-position:top center;display:block;background:#eef1f6}
+  .shot .body{padding:14px 16px}
+  .shot .body b{display:block;font-size:.98rem}
+  .shot .body span{color:var(--muted);font-size:.84rem}
+  .about{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-top:16px}
+  .about p{font-size:.96rem;color:#2a3242;margin-bottom:10px}
+  .contact{background:#0e1522;color:#fff;border-radius:18px;padding:34px 30px;margin:48px 0 60px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .contact h2{font-size:1.25rem;margin-bottom:6px}
+  .contact p{color:#a9b6c9;font-size:.9rem}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 22px;border-radius:10px;font-size:.92rem;font-weight:600}
+  .btn:hover{text-decoration:none;background:#1a5fd0}
+  footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:.82rem;text-align:center}
+  @media (max-width:720px){
+    header.top .wrap{height:auto;padding:9px 0 7px;flex-direction:column;align-items:flex-start;gap:2px}
+    .brand span{display:none}
+    nav{display:none}
+    html,body{overflow-x:hidden}
+    .wrap{padding:0 14px}
+    header.top .wrap{align-items:center}
+    .hero{grid-template-columns:1fr;padding-top:32px;gap:18px}
+    .hero .portrait{order:-1;width:104px;height:104px;border-radius:16px}
+    .monogram{font-size:1.9rem;letter-spacing:1px}
+    .hero h1{font-size:1.55rem}
+    .hero p.lead{font-size:.98rem}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">إسلام كرم <span>Eslam Karam</span></div>
+    <nav>
+      <a href="#services">الخدمات</a>
+      <a href="#work">الأعمال</a>
+      <a href="#about">عني</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div>
+      <h1>ببني مواقع وتطبيقات ويب للموبايل، وبعمل محتوى مرئي ومكتوب.</h1>
+      <p class="lead">شغل منفصل لكل خدمة: من السبتايتل والترجمة، للمونتاج والشورتس، لبناء موقع أو تطبيق ويب من الصفر، لحد تنظيف البيانات وأتمتة المهام المتكررة. كل خدمة ليها تسليم واضح ودليل منشور.</p>
+      <div class="meta">
+        <span class="chip">القاهرة، مصر</span>
+        <span class="chip">عمل عن بُعد</span>
+        <span class="chip">عربي · English</span>
+      </div>
+    </div>
+    <div class="portrait monogram" aria-hidden="true">EK</div>
+  </section>
+
+  <h2 class="sec" id="services">الخدمات</h2>
+  <p class="sec-sub">كل خدمة لوحدها — تختار اللي تحتاجه بس.</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>الترجمة والسبتايتل</h3>
+      <span class="en">Subtitles &amp; translation — AR / EN</span>
+      <p>سبتايتل وترجمة عربي ↔ إنجليزي: مزامنة بالثانية على الصوت، سطرين بحد أقصى للقراءة، ومصطلحات وأسماء مراجعة معاك.</p>
+      <div class="out"><b>التسليم:</b> ملف SRT/VTT + نسخة نصية + تعديل مجاني لأي سطر مش مظبوط.</div>
+    </div>
+
+    <div class="card">
+      <h3>المونتاج والشورتس</h3>
+      <span class="en">Video editing &amp; shorts</span>
+      <p>قص وتركيب فيديو طويل، واستخراج شورتس ٩:١٦: اختيار اللقطات، سبتايتل محروق، هوك في أول ٣ ثواني، ومؤثرات صوتية بسيطة.</p>
+      <div class="out"><b>التسليم:</b> نسخة أفقية كاملة + عدد المقاطع الرأسية المتفق عليها، جاهزة للنشر.</div>
+    </div>
+
+    <div class="card">
+      <h3>بناء موقع ويب مخصص</h3>
+      <span class="en">Custom website</span>
+      <p>موقع تعريفي أو صفحة هبوط أو متجر صغير، من الصفر بـHTML/CSS/JavaScript: سريع على الموبايل، عناوين ووصف مضبوطين، وفورم تواصل شغال.</p>
+      <div class="out"><b>التسليم:</b> لينك شغال + ملفات المصدر + شرح تحديث المحتوى.</div>
+    </div>
+
+    <div class="card">
+      <h3>تطبيق ويب للموبايل (PWA)</h3>
+      <span class="en">Mobile web app (PWA)</span>
+      <p>تطبيق يشتغل من المتصفح ويثبت على شاشة الموبايل: شاشة كاملة، أيقونة، ويشتغل بدون نت في الأجزاء المحتاجة. مناسب لو عايز تطبيق بسرعة ومن غير متجر.</p>
+      <div class="out"><b>التسليم:</b> لينك + ملفات المصدر + تحويل لتطبيق أندرويد عند الطلب.</div>
+    </div>
+
+    <div class="card">
+      <h3>بناء أندرويد عند الطلب</h3>
+      <span class="en">Android build on request — tested on a device before delivery</span>
+      <p>لو محتاج التطبيق ملف APK يتركب على أجهزة أندرويد، بغلّفه وأظبط الأيقونة والاسم وشاشة البداية، وبجرّبه على جهاز قبل التسليم.</p>
+      <div class="out"><b>ملاحظة:</b> التطبيقات المنشورة تحت شغالة كتطبيقات ويب على الموبايل؛ نسخة الـAPK بتتعمل عند الطلب.</div>
+    </div>
+
+    <div class="card">
+      <h3>السوشيال ميديا والمحتوى</h3>
+      <span class="en">Social media &amp; content</span>
+      <p>إدارة صفحة أو قناة: خطة نشر أسبوعية، كتابة البوسترات، تصاميم بسيطة، وجدولة النشر على هوية العميل.</p>
+      <div class="out"><b>التسليم:</b> تقويم نشر + البوسترات مكتوبة ومصممة + تقرير شهري بالأرقام.</div>
+    </div>
+
+    <div class="card">
+      <h3>ضمان الجودة والتيستنج</h3>
+      <span class="en">QA &amp; testing</span>
+      <p>كتابة حالات اختبار، اختبار يدوي للموقع أو التطبيق على المتصفح والموبايل، وتقرير باجات بخطوات إعادة المشكلة والأولوية.</p>
+      <div class="out"><b>التسليم:</b> شيت حالات اختبار + تقرير باجات + إعادة اختبار بعد الإصلاح.</div>
+    </div>
+
+    <div class="card">
+      <h3>إدخال البيانات والأتمتة</h3>
+      <span class="en">Data entry &amp; automation</span>
+      <p>تنظيف ودمج شيتات، تحويل PDF وWord لإكسل منظم، معادلات Sheets، وسكربتات تسحب بيانات أو تخلص مهمة متكررة كل يوم لوحدها.</p>
+      <div class="out"><b>التسليم:</b> الملف منظم وجاهز + السكربت لو فيه + شرح تشغيله.</div>
+    </div>
+
+  </div>
+
+  <h2 class="sec" id="work">أعمال حقيقية</h2>
+  <p class="sec-sub">كل حاجة هنا شغالة على لينك — اضغط وجرّب.</p>
+
+  <div class="work">
+    <a class="shot" href="https://tilalcreative.github.io/apps/fatoura/" target="_blank" rel="noopener">
+      <img src="assets/fatoura.jpg" alt="فاتورة">
+      <div class="body"><b>فاتورة</b><span>تطبيق ويب لإنشاء فواتير عربية · يعمل على الموبايل</span></div>
+    </a>
+    <a class="shot" href="https://tilalcreative.github.io/apps/sufra/" target="_blank" rel="noopener">
+      <img src="assets/sufra.jpg" alt="سفرة">
+      <div class="body"><b>سفرة</b><span>قائمة طعام ومتابعة طلبات للمطاعم</span></div>
+    </a>
+    <a class="shot" href="https://tilalcreative.github.io/apps/nour/" target="_blank" rel="noopener">
+      <img src="assets/nour.jpg" alt="نور">
+      <div class="body"><b>نور</b><span>تطبيق ويب للمحتوى والقراءة</span></div>
+    </a>
+    <a class="shot" href="https://tilalcreative.github.io/apps/mawid/" target="_blank" rel="noopener">
+      <img src="assets/mawid.jpg" alt="مواعيد">
+      <div class="body"><b>مواعيد</b><span>حجز مواعيد للعيادات والصالونات</span></div>
+    </a>
+    <a class="shot" href="https://tilalcreative.github.io/apps/dokkan/" target="_blank" rel="noopener">
+      <img src="assets/dokkan.jpg" alt="دكان">
+      <div class="body"><b>دكان</b><span>كتالوج منتجات ومتجر بسيط</span></div>
+    </a>
+    <a class="shot" href="https://eslamkaram-eg.github.io/" target="_blank" rel="noopener">
+      <img src="assets/news.jpg" alt="News platform">
+      <div class="body"><b>News platform — built and running</b><span>منصة أخبار عربية: بناء كامل وتشغيل — eslamkaram-eg.github.io</span></div>
+    </a>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>مونتاج وشورتس</h3>
+    <span class="en">Shorts published on my own channel</span>
+    <p>شورت منشور على قناتي: قص وتركيب وسبتايتل بصيغة ٩:١٦.</p>
+    <div class="out"><b>الدليل:</b> <a href="https://www.youtube.com/shorts/7HNcMD0VkFY" target="_blank" rel="noopener">youtube.com/shorts/7HNcMD0VkFY</a></div>
+  </div>
+
+  <h2 class="sec" id="about">عني</h2>
+  <div class="about">
+    <p>أنا إسلام كرم، ببني حاجات بتشتغل: مواقع وتطبيقات ويب خفيفة على الموبايل، ومحتوى مرئي ومكتوب. بشتغل عن بُعد من القاهرة، وبسلّم على مراحل واضحة — عيّنة أو نسخة أولى تشوفها، وبعدها التسليم النهائي.</p>
+    <p>اللي بتشوفه فوق أعمالي أنا: تطبيقات الويب الخمسة منشورة على لينك، ومنصة الأخبار شغالة، والشورت منشور على قناتي. مش بعرض شغل مش بتاعي.</p>
+    <p>مفيش وعود بأرقام مش مضمونة، ومفيش شغل بيسيب العميل يستنى من غير ما يعرف وصلنا لفين.</p>
+  </div>
+
+  <section class="contact" id="contact">
+    <div>
+      <h2>عندك شغل محتاج حد ينفّذه؟</h2>
+      <p>ابعت تفاصيل المشروع، وهرد عليك بعيّنة أو خطة تسليم.</p>
+    </div>
+    <a class="btn" href="mailto:jamesronaldo4711@gmail.com">كلّمني</a>
+  </section>
+
+</main>
+
+<footer>إسلام كرم · Eslam Karam — القاهرة، مصر · 2026</footer>
+
+</body>
+</html>
