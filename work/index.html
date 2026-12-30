@@ -126,6 +126,8 @@
     .grid,.grid.three,.grid.shorts{grid-template-columns:1fr}
     .hero{padding:44px 0 28px}
   }
+  .clip{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+  .clip video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
 </style>
 </head>
 <body>
@@ -313,6 +315,40 @@
   </div>
   <div class="note" data-en="Not here yet: full 3D character work. It is still in test, and it goes up when it is ready — not before.">
     الناقص هنا: شغل ثري دي كامل بشخصيات 3D متحركة. لسه تحت التجربة، وهيتحط هنا لما يبقى جاهز — مش قبله.
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="sec-head"><h2 data-en="Samples · our own work">عينات · من شغلنا إحنا</h2></div>
+  <p class="sec-sub" data-en="Internal samples made to show the method, not client jobs. The source footage is published work of ours.">
+    عينات داخلية معمولة عشان تبيّن الطريقة، مش شغل عميل. المادة المصدر شغل منشور لينا.
+  </p>
+  <div class="grid three">
+
+    <article class="card">
+      <div class="clip"><video controls preload="metadata" playsinline poster="assets/06-poster.jpg" src="assets/06-before-after.mp4"></video></div>
+      <div class="body">
+        <h3 data-en="Same shot, regraded: before and after">قبل وبعد: نفس اللقطة بجرادينج تاني</h3>
+        <div class="meta"><b data-en="Colour">جرادينج</b><span>·</span><span data-en="38 seconds">٣٨ ثانية</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="clip"><video controls preload="metadata" playsinline poster="assets/07-poster.jpg" src="assets/07-subtitles-ar.mp4"></video></div>
+      <div class="body">
+        <h3 data-en="Arabic subtitles burned in, plus an English SRT">سبتايتل عربي محروق، ومعاه SRT إنجليزي</h3>
+        <div class="meta"><b data-en="Subtitles">سبتايتل</b><span>·</span><span data-en="60 seconds">دقيقة</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="clip"><video controls preload="metadata" playsinline poster="assets/08-poster.jpg" src="assets/08-transcribed.mp4"></video></div>
+      <div class="body">
+        <h3 data-en="Footage with no captions at all, transcribed and subtitled">فيديو من غير أي كابشن: تفريغ وسبتايتل</h3>
+        <div class="meta"><b data-en="Transcription">تفريغ صوتي</b><span>·</span><span data-en="38 seconds">٣٨ ثانية</span></div>
+      </div>
+    </article>
+
   </div>
 </section>
 
