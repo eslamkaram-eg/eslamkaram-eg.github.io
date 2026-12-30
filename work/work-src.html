@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إسلام كرم — شغل حقيقي تشوفه</title>
+<meta name="description" content="أعمال إسلام كرم: مونتاج فيديو طويل، شورتس، موشن وستايل بصري، وأتمتة. فيديوهات منشورة تشوفها هنا مباشرة.">
+<link rel="canonical" href="https://eslamkaram-eg.github.io/work/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="إسلام كرم — شغل حقيقي تشوفه">
+<meta property="og:description" content="مونتاج فيديو طويل، شورتس، موشن، وأتمتة. كل حاجة هنا منشورة وشغالة.">
+<meta property="og:url" content="https://eslamkaram-eg.github.io/work/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b10;
+    --panel:#14141c;
+    --panel-2:#1b1b26;
+    --line:#262633;
+    --text:#f2f2f7;
+    --muted:#a0a0b2;
+    --accent:#e8b04b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text)}
+  body{
+    font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  header.bar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(11,11,16,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+  .brand{font-weight:800;letter-spacing:.2px;font-size:16px}
+  .brand span{color:var(--muted);font-weight:400;font-size:13px;margin-inline-start:8px}
+  .lang{
+    border:1px solid var(--line);background:var(--panel);color:var(--text);
+    border-radius:999px;padding:7px 16px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer
+  }
+  .lang:hover{border-color:var(--accent);color:var(--accent)}
+
+  .hero{padding:64px 0 36px;border-bottom:1px solid var(--line)}
+  .kicker{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:1.5px;margin:0 0 14px}
+  h1{font-size:clamp(30px,5vw,50px);line-height:1.25;margin:0 0 18px;font-weight:800}
+  .lede{color:var(--muted);font-size:clamp(15px,2vw,18px);max-width:720px;margin:0}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .tag{font-size:12.5px;color:#cfcfdb;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+
+  section{padding:64px 0 10px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+  h2{font-size:clamp(21px,3vw,28px);margin:0;font-weight:800}
+  .sec-sub{color:var(--muted);font-size:14.5px;margin:0 0 26px}
+
+  .grid{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid.shorts{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .thumb{position:relative;width:100%;aspect-ratio:16/9;background:#000;cursor:pointer;overflow:hidden}
+  .thumb.vert{aspect-ratio:16/9}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92;transition:opacity .2s,transform .3s}
+  .thumb:hover img{opacity:1;transform:scale(1.02)}
+  .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .play{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;
+  }
+  .play i{
+    width:56px;height:56px;border-radius:50%;background:rgba(232,176,75,.95);
+    display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(0,0,0,.45)
+  }
+  .play i:after{
+    content:"";display:block;width:0;height:0;margin-left:4px;
+    border-top:11px solid transparent;border-bottom:11px solid transparent;border-left:17px solid #101018
+  }
+  .thumb.vert .play i{width:46px;height:46px}
+  .dur{
+    position:absolute;bottom:8px;inset-inline-end:8px;background:rgba(0,0,0,.78);
+    color:#fff;font-size:12px;padding:2px 7px;border-radius:6px;font-variant-numeric:tabular-nums
+  }
+  .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card h3{font-size:15.5px;line-height:1.5;margin:0;font-weight:600}
+  .meta{font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+  .meta b{color:var(--accent);font-weight:600}
+  h3.en{direction:ltr;text-align:left}
+  .card .body{min-height:86px}
+
+  .note{
+    margin-top:18px;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;
+    color:var(--muted);font-size:13.5px;background:rgba(255,255,255,.015)
+  }
+
+  .auto{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start;margin-top:6px;margin-bottom:18px}
+  .auto p{color:#d5d5e0;font-size:15px;margin:0 0 14px}
+  .auto ul{margin:0 0 18px;padding-inline-start:20px;color:#d5d5e0;font-size:14.5px}
+  .auto li{margin-bottom:6px}
+  .btn{
+    display:inline-block;background:var(--accent);color:#15150f;font-weight:700;font-size:14.5px;
+    padding:11px 20px;border-radius:10px
+  }
+  .btn:hover{text-decoration:none;filter:brightness(1.06)}
+  .shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000}
+  .shot img{display:block;width:100%;height:auto}
+  .cap{font-size:12.5px;color:var(--muted);padding:9px 12px;border-top:1px solid var(--line);background:var(--panel)}
+
+  .about p{color:#d5d5e0;font-size:15.5px;margin:0 0 10px;max-width:760px}
+  .contact{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .contact .btn{background:#fff;color:#101018}
+  footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+
+  @media (max-width:860px){
+    .grid,.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid.shorts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .auto{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    .grid,.grid.three,.grid.shorts{grid-template-columns:1fr}
+    .hero{padding:44px 0 28px}
+  }
+  .clip{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+  .clip video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <div class="brand"><span data-en="Eslam Karam">إسلام كرم</span> <span data-en="· video, motion, automation">· فيديو، موشن، أتمتة</span></div>
+    <button class="lang" id="langBtn" type="button">English</button>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <p class="kicker" data-en="WORK YOU CAN WATCH">شغل تشوفه، مش كلام عنه</p>
+  <h1 data-en="Eslam Karam — real work, playing right here">أعمال إسلام كرم — شغل حقيقي بيتشغّل هنا</h1>
+  <p class="lede" data-en="Long-form video editing, vertical Shorts, visual style and automation. Every piece below is published and live — click any video and watch it.">
+    مونتاج فيديو طويل، شورتس، ستايل بصري، وأتمتة. كل حاجة هنا منشورة وشغالة على القنوات — دوس على أي فيديو وشوفه بنفسك.
+  </p>
+  <div class="tags">
+    <span class="tag" data-en="Long-form editing">مونتاج فيديو طويل</span>
+    <span class="tag" data-en="Shorts">شورتس</span>
+    <span class="tag" data-en="Motion and visual style">موشن وستايل بصري</span>
+    <span class="tag" data-en="Automation">أتمتة</span>
+    <span class="tag" data-en="Arabic and English">عربي وإنجليزي</span>
+  </div>
+</div>
+
+<section class="wrap">
+  <div class="sec-head"><h2 data-en="1 · Long-form editing">١ · مونتاج فيديو طويل</h2></div>
+  <p class="sec-sub" data-en="Full episodes on my channels: research, script, voice, edit, delivery to publish.">
+    حلقات كاملة على قنواتي: بحث وسكريبت وتعليق ومونتاج وتسليم للنشر.
+  </p>
+  <div class="grid">
+
+    <article class="card">
+      <div class="thumb" data-video="iI9__zlGtgo" data-title="فريد الأطرش: الطفل اللي طردوه من المدرسة… وبقى ملك العود">
+        <img src="https://i.ytimg.com/vi/iI9__zlGtgo/hqdefault.jpg" alt="" loading="lazy">
+        <div class="play"><i></i></div><span class="dur">8:49</span>
+      </div>
+      <div class="body">
+        <h3>فريد الأطرش: الطفل اللي طردوه من المدرسة… وبقى ملك العود</h3>
+        <div class="meta"><b>سيرة ناس</b><span>·</span><span data-en="8:49 min">٨:٤٩ دقيقة</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb" data-video="mMOVOyrcQww" data-title="عادل إمام: دخل زراعة القاهرة… وطلع الزعيم">
+        <img src="https://i.ytimg.com/vi/mMOVOyrcQww/hqdefault.jpg" alt="" loading="lazy">
+        <div class="play"><i></i></div><span class="dur">10:27</span>
+      </div>
+      <div class="body">
+        <h3>عادل إمام: دخل زراعة القاهرة… وطلع الزعيم</h3>
+        <div class="meta"><b>سيرة ناس</b><span>·</span><span data-en="10:27 min">١٠:٢٧ دقيقة</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb" data-video="Oee6O2viV9Q" data-title="The Keddie Cabin Murders: A Flute Case Was Set Down on the Knife | Hollow Hour">
+        <img src="https://i.ytimg.com/vi/Oee6O2viV9Q/hqdefault.jpg" alt="" loading="lazy">
+        <div class="play"><i></i></div><span class="dur">12:26</span>
+      </div>
+      <div class="body">
+        <h3 class="en">The Keddie Cabin Murders: A Flute Case Was Set Down on the Knife</h3>
+        <div class="meta"><b>Hollow Hour</b><span>·</span><span data-en="12:26 min">١٢:٢٦ دقيقة</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb" data-video="KcVMbih0pjE" data-title="The Boy in the Box: Someone Cut His Hair Before He Was Left | Hollow Hour">
+        <img src="https://i.ytimg.com/vi/KcVMbih0pjE/hqdefault.jpg" alt="" loading="lazy">
+        <div class="play"><i></i></div><span class="dur">9:07</span>
+      </div>
+      <div class="body">
+        <h3 class="en">The Boy in the Box: Someone Cut His Hair Before He Was Left</h3>
+        <div class="meta"><b>Hollow Hour</b><span>·</span><span data-en="9:07 min">٩:٠٧ دقيقة</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="sec-head"><h2 data-en="2 · Shorts">٢ · شورتس</h2></div>
+  <p class="sec-sub" data-en="Short verticals cut from the same episodes and published across the channels.">
+    مقاطع قصيرة متولّدة من نفس الحلقات، منشورة على القنوات.
+  </p>
+  <div class="grid shorts">
+
+    <article class="card">
+      <div class="thumb vert" data-video="eqj2HMDErNs" data-title="رسمة الفصل بقت حكاية لما كل طفل رسم جزء">
+        <img src="sh-eqj2HMDErNs.jpg" alt="" loading="lazy">
+        <div class="play"><i></i></div><span class="dur">0:35</span>
+      </div>
+      <div class="body"><h3>رسمة الفصل بقت حكاية لما كل طفل رسم جزء</h3>
+        <div class="meta"><b>حكاية قبل النوم</b></div></div>
+    </article>
+
+    <article class="card">
+      <div class="thumb vert" data-video="aqnCjHe_Gac" data-title="النداهة | الصوت اللي بينادي عليك مش من الترعة">
+        <img src="sh-aqnCjHe_Gac.jpg" alt="" loading="lazy">
+        <div class="play"><i></i></div><span class="dur">0:18</span>
+      </div>
+      <div class="body"><h3>النداهة | الصوت اللي بينادي عليك مش من الترعة</h3>
+        <div class="meta"><b>أسطورة النيل</b></div></div>
+    </article>
+
+    <article class="card">
+      <div class="thumb vert" data-video="9MMRou94Pwg" data-title="يوسف عليه السلام: الدم اللي على القميص مكانش دمه">
+        <img src="sh-9MMRou94Pwg.jpg" alt="" loading="lazy">
+        <div class="play"><i></i></div><span class="dur">0:42</span>
+      </div>
+      <div class="body"><h3>يوسف عليه السلام: الدم اللي على القميص مكانش دمه</h3>
+        <div class="meta"><b>نور الأنبياء</b></div></div>
+    </article>
+
+    <article class="card">
+      <div class="thumb vert" data-video="aR_6yXhEIVc" data-title="They found her skull on the third anniversary.">
+        <img src="sh-aR_6yXhEIVc.jpg" alt="" loading="lazy">
+        <div class="play"><i></i></div><span class="dur">0:45</span>
+      </div>
+      <div class="body"><h3 class="en">They found her skull on the third anniversary.</h3>
+        <div class="meta"><b>Hollow Hour</b></div></div>
+    </article>
+
+    <article class="card">
+      <div class="thumb vert" data-video="n1sKoEv6N8w" data-title="The king poured the first cup of the season into the river">
+        <img src="sh-n1sKoEv6N8w.jpg" alt="" loading="lazy">
+        <div class="play"><i></i></div><span class="dur">1:00</span>
+      </div>
+      <div class="body"><h3 class="en">The king poured the first cup of the season into the river</h3>
+        <div class="meta"><b>EMBERVALE FILMS</b></div></div>
+    </article>
+
+    <article class="card">
+      <div class="thumb vert" data-video="ufd2t2wPnwk" data-title="الأوضة دي ليا">
+        <img src="sh-ufd2t2wPnwk.jpg" alt="" loading="lazy">
+        <div class="play"><i></i></div><span class="dur">0:33</span>
+      </div>
+      <div class="body"><h3>الأوضة دي ليا</h3>
+        <div class="meta"><b>حكايات الضلمة</b></div></div>
+    </article>
+
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="sec-head"><h2 data-en="3 · Motion and visual style">٣ · موشن وستايل بصري</h2></div>
+  <p class="sec-sub" data-en="Visual work carried from the idea to the finished film.">
+    شغل بصري كامل من أول الفكرة لحد الفيلم النهائي.
+  </p>
+  <div class="grid three">
+
+    <article class="card">
+      <div class="thumb" data-video="Lkme0Za44Ag" data-title="The Sea Gave Her Back a Daughter, and the Town Came to Collect | The Ash Woman - Complete Film">
+        <img src="https://i.ytimg.com/vi/Lkme0Za44Ag/hqdefault.jpg" alt="" loading="lazy">
+        <div class="play"><i></i></div><span class="dur">9:23</span>
+      </div>
+      <div class="body">
+        <h3 class="en">The Ash Woman — Complete Film</h3>
+        <div class="meta"><b>EMBERVALE FILMS</b><span>·</span><span data-en="9:23 min">٩:٢٣ دقيقة</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb" data-video="n-asvh7b7e8" data-title="حكاوي كبريت | الشقة اللي اتأجرت مرتين — حكاية مصرية">
+        <img src="https://i.ytimg.com/vi/n-asvh7b7e8/hqdefault.jpg" alt="" loading="lazy">
+        <div class="play"><i></i></div><span class="dur">10:09</span>
+      </div>
+      <div class="body">
+        <h3>حكاوي كبريت | الشقة اللي اتأجرت مرتين — حكاية مصرية</h3>
+        <div class="meta"><b>حكاوي كبريت</b><span>·</span><span data-en="10:09 min">١٠:٠٩ دقيقة</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb" data-video="O-NLiCs3tK0" data-title="حكاوي كبريت | العيال: «إمتى بقى؟» وأول شهر في البيت">
+        <img src="https://i.ytimg.com/vi/O-NLiCs3tK0/hqdefault.jpg" alt="" loading="lazy">
+        <div class="play"><i></i></div><span class="dur">10:56</span>
+      </div>
+      <div class="body">
+        <h3>حكاوي كبريت | العيال: «إمتى بقى؟» وأول شهر في البيت</h3>
+        <div class="meta"><b>حكاوي كبريت</b><span>·</span><span data-en="10:56 min">١٠:٥٦ دقيقة</span></div>
+      </div>
+    </article>
+
+  </div>
+  <div class="note" data-en="Not here yet: full 3D character work. It is still in test, and it goes up when it is ready — not before.">
+    الناقص هنا: شغل ثري دي كامل بشخصيات 3D متحركة. لسه تحت التجربة، وهيتحط هنا لما يبقى جاهز — مش قبله.
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="sec-head"><h2 data-en="Samples · our own work">عينات · من شغلنا إحنا</h2></div>
+  <p class="sec-sub" data-en="Internal samples made to show the method, not client jobs. The source footage is published work of ours.">
+    عينات داخلية معمولة عشان تبيّن الطريقة، مش شغل عميل. المادة المصدر شغل منشور لينا.
+  </p>
+  <div class="grid three">
+
+    <article class="card">
+      <div class="clip"><video controls preload="metadata" playsinline poster="assets/06-poster.jpg" src="assets/06-before-after.mp4"></video></div>
+      <div class="body">
+        <h3 data-en="Same shot, regraded: before and after">قبل وبعد: نفس اللقطة بجرادينج تاني</h3>
+        <div class="meta"><b data-en="Colour">جرادينج</b><span>·</span><span data-en="38 seconds">٣٨ ثانية</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="clip"><video controls preload="metadata" playsinline poster="assets/07-poster.jpg" src="assets/07-subtitles-ar.mp4"></video></div>
+      <div class="body">
+        <h3 data-en="Arabic subtitles burned in, plus an English SRT">سبتايتل عربي محروق، ومعاه SRT إنجليزي</h3>
+        <div class="meta"><b data-en="Subtitles">سبتايتل</b><span>·</span><span data-en="60 seconds">دقيقة</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="clip"><video controls preload="metadata" playsinline poster="assets/08-poster.jpg" src="assets/08-transcribed.mp4"></video></div>
+      <div class="body">
+        <h3 data-en="Footage with no captions at all, transcribed and subtitled">فيديو من غير أي كابشن: تفريغ وسبتايتل</h3>
+        <div class="meta"><b data-en="Transcription">تفريغ صوتي</b><span>·</span><span data-en="38 seconds">٣٨ ثانية</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="sec-head"><h2 data-en="4 · Automation">٤ · أتمتة</h2></div>
+  <p class="sec-sub" data-en="A live model, running in the browser — not a screenshot of a plan.">
+    نموذج حي بيشتغل في المتصفح — مش كلام عن خطة.
+  </p>
+  <div class="auto">
+    <div>
+      <p data-en="A working model of a shipping-quote workflow: the request comes in, missing fields get rejected, duplicates are stopped, a row is written to the sheet, a confirmation email goes out to the customer, and a daily report lists what is still waiting for a reply.">
+        نموذج شغال لمسار طلبات الشحن: الطلب بيدخل، الحقول الناقصة بتترفض، التكرار بيتوقف، صف بيتسجل في الشيت، إيميل تأكيد بيروح للعميل، وتقرير يومي بالطلبات اللي مستنية رد.
+      </p>
+      <ul>
+        <li data-en="Request in → validation → duplicate check → sheet row → confirmation email → daily report.">الطلب يدخل ← تحقق من الحقول ← منع التكرار ← صف في الشيت ← إيميل تأكيد ← تقرير يومي.</li>
+        <li data-en="Every step logged on the page, so you can watch it happen.">كل خطوة متسجلة على الصفحة، فتقدر تشوفها بتحصل.</li>
+        <li data-en="Demo data only; nothing real is stored and no account is needed.">بيانات تجريبية بس؛ مفيش بيانات حقيقية ومفيش حساب مطلوب.</li>
+      </ul>
+      <a class="btn" href="https://eslamkaram-eg.github.io/automation-demo/" target="_blank" rel="noopener" data-en="Open the live demo">افتح النموذج الحي</a>
+    </div>
+    <figure class="shot" style="margin:0">
+      <img src="automation.png" alt="لقطة من نموذج أتمتة طلبات الشحن" loading="lazy">
+      <figcaption class="cap" data-en="The demo after running five test requests: counters, the six pipeline steps, the run log and the sheet.">
+        النموذج بعد تشغيل خمس طلبات تجريبية: العدادات، خطوات المسار الستة، سجل التشغيل، والشيت.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap about">
+  <div class="sec-head"><h2 data-en="5 · About">٥ · عن الشغل</h2></div>
+  <p data-en="I take video from the script to the finished file: research, script, Egyptian Arabic or English voice, edit, sound, titles, and the cuts for each platform.">
+    بشتغل الفيديو من السكريبت لحد الملف النهائي: بحث، سكريبت، تعليق بالعامية المصرية أو بالإنجليزي، مونتاج، صوت، تترات، وتقطيع لكل منصة.
+  </p>
+  <p data-en="I run the channels too: a full episode, the Shorts cut from it, thumbnails, titles and descriptions, published on a schedule.">
+    وبشغّل القنوات نفسها: حلقة كاملة، الشورتس المقطوعة منها، ثامبنيل، عناوين ووصف، ونشر بجدول منتظم.
+  </p>
+  <p data-en="And I take the repeated work out of it with small automations: forms, sheets, emails and daily reports.">
+    وبشيل الشغل المتكرر بأتمتة بسيطة: نماذج، شيتات، إيميلات، وتقارير يومية.
+  </p>
+  <div class="contact">
+    <a class="btn" href="mailto:jamesronaldo4711@gmail.com" data-en="Email me">كلمني على الإيميل</a>
+    <span style="color:var(--muted);font-size:14px">jamesronaldo4711@gmail.com</span>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span data-en="Every video on this page is published on my own channels and links to it on YouTube.">
+    كل فيديو هنا منشور على قنواتي، والرابط بيوصل ليه على يوتيوب.
+  </span>
+  <span> · </span>
+  <span data-en="Last updated: 28 December 2026">آخر تحديث: ٢٨ ديسمبر ٢٠٢٦</span>
+</footer>
+
+<script>
+(function(){
+  var isEN = false;
+  var btn = document.getElementById('langBtn');
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-en]'));
+  var ar = nodes.map(function(n){ return n.innerHTML; });
+  function apply(){
+    nodes.forEach(function(n,i){
+      n.innerHTML = isEN ? n.getAttribute('data-en') : ar[i];
+    });
+    document.documentElement.lang = isEN ? 'en' : 'ar';
+    document.documentElement.dir = isEN ? 'ltr' : 'rtl';
+    btn.textContent = isEN ? 'العربية' : 'English';
+    document.title = isEN ? 'Eslam Karam — real work, playing right here' : 'إسلام كرم — شغل حقيقي تشوفه';
+  }
+  btn.addEventListener('click', function(){ isEN = !isEN; apply(); });
+
+  Array.prototype.slice.call(document.querySelectorAll('.thumb')).forEach(function(t){
+    t.addEventListener('click', function(){
+      var id = t.getAttribute('data-video');
+      if(!id || t.querySelector('iframe')) return;
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.allowFullscreen = true;
+      f.title = t.getAttribute('data-title') || 'video';
+      t.innerHTML = '';
+      t.appendChild(f);
+    });
+  });
+})();
+</script>
+</body>
+</html>
